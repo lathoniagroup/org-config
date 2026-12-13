@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/lathoniagroup/org-config/security/advisories/new
+    about: Never report vulnerabilities in a public issue.
