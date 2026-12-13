@@ -1,0 +1,38 @@
+{
+  "name": "@lathonia/org-config",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Lathonia GitHub organization as code: teams, repositories, rulesets, security, Projects, wiki, the enterprise dependency graph and the merge gate.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "tsx src/cli.ts validate",
+    "features": "tsx src/cli.ts features",
+    "wiki": "tsx src/cli.ts wiki --out wiki-pages",
+    "plan": "tsx src/cli.ts plan",
+    "affected": "tsx src/cli.ts affected",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:gate": "esbuild src/gate/action.ts --bundle --platform=node --target=node22 --format=esm --outfile=gate/dist/index.mjs --legal-comments=none",
+    "generate": "tsx src/cli.ts generate",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "ci": "npm run format:check && npm run typecheck && npm run validate && npm test && npm run generate -- --check && npm run build:gate && git diff --exit-code -- gate/dist generated"
+  },
+  "dependencies": {
+    "minimatch": "11.0.13",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.2",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,232 @@
+# Enterprise Dependency Graph.
+#
+# Nodes are systems, assets and modules. Each node belongs to one sector and maps to files in one or more
+# repositories. Every repository is also an implicit node `repo:<name>` owned by its sector.
+#
+# Edges are impacts: `from: A, to: B` means "a change to A can affect B, so B's sector must check it".
+# `required` impacts add the affected sector's maintainers as required approvers and add that sector's
+# checks; `advisory` impacts only notify (label + summary). Impacts propagate transitively along required
+# edges up to `maxDepth`.
+maxDepth: 3
+nodes:
+  # Lathonia Core (platform)
+  - {
+      id: core.identity,
+      sector: systems,
+      name: Identity and ABAC,
+      repo: platform,
+      paths: ['packages/core/src/policy/**', 'packages/core/src/rules.ts'],
+    }
+  - {
+      id: core.readiness,
+      sector: governance,
+      name: Growth and readiness engine,
+      repo: platform,
+      paths: ['packages/core/src/readiness/**'],
+    }
+  - { id: core.ledger, sector: assurance, name: Contribution ledger, repo: platform, paths: ['packages/core/src/ledger/**'] }
+  - {
+      id: core.finance,
+      sector: capital,
+      name: Finance and funding rules,
+      repo: platform,
+      paths: ['packages/core/src/finance/**'],
+    }
+  - {
+      id: core.validation,
+      sector: assurance,
+      name: Assurance engine (package validation),
+      repo: platform,
+      paths: ['packages/core/src/validation/**'],
+    }
+  - {
+      id: core.governance,
+      sector: governance,
+      name: Governance engine (voting),
+      repo: platform,
+      paths: ['packages/core/src/governance/**'],
+    }
+  - { id: core.mcp-gateway, sector: intelligence, name: MCP Gateway, repo: platform, paths: ['packages/mcp-server/**'] }
+  - { id: core.api, sector: systems, name: Platform API, repo: platform, paths: ['packages/api/**'] }
+  - { id: core.web, sector: systems, name: Sector workspaces (web), repo: platform, paths: ['apps/web/**'] }
+  - { id: intelligence.context-engine, sector: intelligence, name: Context Engine, repo: intelligence, paths: ['context/**'] }
+  - { id: intelligence.data-catalogue, sector: intelligence, name: Data catalogue, repo: intelligence, paths: ['catalogue/**'] }
+  # Governance
+  - {
+      id: governance.constitution,
+      sector: governance,
+      name: Constitution,
+      repo: constitution,
+      paths: ['constitution/**', 'CONSTITUTION.md'],
+    }
+  - { id: governance.abac-policy, sector: governance, name: ABAC policy, repo: constitution, paths: ['policy/**'] }
+  - { id: governance.phase-map, sector: governance, name: Phase map, repo: constitution, paths: ['phases/**'] }
+  - { id: governance.org-config, sector: governance, name: Organization as code, repo: org-config, paths: ['**'] }
+  # Capital
+  - {
+      id: capital.escrow,
+      sector: capital,
+      name: Escrow contract,
+      repo: contracts,
+      paths: ['packages/contracts/contracts/**', 'contracts/**'],
+    }
+  - { id: capital.payouts, sector: capital, name: Payout register, repo: contracts, paths: ['payouts/**'] }
+  - { id: capital.funding, sector: capital, name: Funding pipeline, repo: capital, paths: ['funding/**'] }
+  # Infrastructure
+  - {
+      id: infrastructure.digital-twin,
+      sector: infrastructure,
+      name: Digital Twin Registry,
+      repo: infrastructure,
+      paths: ['twin/**'],
+    }
+  - {
+      id: infrastructure.structure,
+      sector: infrastructure,
+      name: Structure and buildings,
+      repo: infrastructure,
+      paths: ['structure/**'],
+    }
+  - { id: infrastructure.water, sector: infrastructure, name: Water and plumbing, repo: cap-plumbing }
+  - { id: infrastructure.parcels, sector: infrastructure, name: Parcels, repoPattern: 'parcel-*' }
+  # Energy
+  - { id: energy.grid, sector: energy, name: Grid and distribution, repo: energy, paths: ['grid/**'] }
+  - { id: energy.heating, sector: energy, name: Heating, repo: energy, paths: ['heating/**'] }
+  - { id: energy.storage, sector: energy, name: Storage, repo: energy, paths: ['storage/**'] }
+  - { id: energy.electrical, sector: energy, name: Electrical installation, repo: cap-electrical }
+  # Botanics
+  - { id: botanics.willow-structure, sector: botanics, name: Living willow structure, repo: botanics, paths: ['structure/**'] }
+  - { id: botanics.irrigation, sector: botanics, name: Irrigation, repo: botanics, paths: ['irrigation/**'] }
+  - { id: botanics.vegetation, sector: botanics, name: Vegetation capability, repo: cap-vegetation }
+  # Robotics
+  - {
+      id: robotics.vegetation-machine,
+      sector: robotics,
+      name: Vegetation maintenance machine,
+      repo: robotics,
+      paths: ['machines/vegetation/**'],
+    }
+  - { id: robotics.fleet, sector: robotics, name: Fleet and vehicles, repo: robotics, paths: ['fleet/**'] }
+  - { id: robotics.gantry, sector: robotics, name: Pruning gantry on the rail corridor, repo: cap-robotics }
+  # Systems
+  - { id: systems.network, sector: systems, name: Network, repo: cap-network }
+  - { id: systems.cybersecurity, sector: systems, name: Cybersecurity, repo: cap-cybersecurity }
+  - { id: systems.observability, sector: systems, name: IoT and observability, repo: systems, paths: ['observability/**'] }
+  # Assurance
+  - { id: assurance.fire-safety, sector: assurance, name: Fire safety, repo: cap-fire-safety }
+  - { id: assurance.surveillance, sector: assurance, name: 4K surveillance, repo: cap-surveillance-4k }
+  - { id: assurance.risk-registry, sector: assurance, name: Risk Registry, repo: assurance, paths: ['risk/**'] }
+edges:
+  # Robotics changes ripple into energy load, vegetation, physical safety, network and cost.
+  - {
+      from: robotics.vegetation-machine,
+      to: energy.grid,
+      impact: required,
+      reason: New or changed machines change electrical load.,
+    }
+  - {
+      from: robotics.vegetation-machine,
+      to: botanics.vegetation,
+      impact: required,
+      reason: The machine cuts and touches living vegetation.,
+    }
+  - {
+      from: robotics.vegetation-machine,
+      to: assurance.risk-registry,
+      impact: required,
+      reason: Moving machinery near people needs a safety review.,
+    }
+  - { from: robotics.vegetation-machine, to: systems.network, impact: advisory, reason: IoT telemetry uses the site network. }
+  - { from: robotics.vegetation-machine, to: capital.funding, impact: advisory, reason: Build and running cost. }
+  - {
+      from: robotics.gantry,
+      to: botanics.willow-structure,
+      impact: required,
+      reason: The gantry runs along the living willow edge.,
+    }
+  - { from: robotics.gantry, to: assurance.fire-safety, impact: required, reason: Rail corridor and fire escape routes overlap. }
+  - { from: robotics.fleet, to: energy.storage, impact: required, reason: Vehicles charge from site storage. }
+  # Energy feeds everyone; changes need infrastructure and fire safety.
+  - { from: energy.grid, to: infrastructure.structure, impact: required, reason: Cable routes and loads go through buildings. }
+  - { from: energy.grid, to: assurance.fire-safety, impact: required, reason: Electrical fire risk. }
+  - { from: energy.electrical, to: energy.grid, impact: required, reason: Installation changes the grid model. }
+  - { from: energy.heating, to: infrastructure.structure, impact: required, reason: Heating plant sits in buildings. }
+  - { from: energy.heating, to: botanics.willow-structure, impact: advisory, reason: Heat near living willow. }
+  - { from: energy.storage, to: assurance.fire-safety, impact: required, reason: Battery storage fire risk. }
+  # Botanics
+  - {
+      from: botanics.willow-structure,
+      to: infrastructure.structure,
+      impact: required,
+      reason: The willow is part of the structure.,
+    }
+  - {
+      from: botanics.willow-structure,
+      to: assurance.fire-safety,
+      impact: required,
+      reason: Distances between vegetation and buildings.,
+    }
+  - { from: botanics.irrigation, to: infrastructure.water, impact: required, reason: Irrigation draws from the water system. }
+  - { from: botanics.irrigation, to: energy.grid, impact: advisory, reason: Pumps add load. }
+  # Infrastructure
+  - {
+      from: infrastructure.structure,
+      to: assurance.fire-safety,
+      impact: required,
+      reason: Structure changes affect escape routes.,
+    }
+  - {
+      from: infrastructure.structure,
+      to: infrastructure.digital-twin,
+      impact: required,
+      reason: The twin must match what is built.,
+    }
+  - { from: infrastructure.parcels, to: infrastructure.digital-twin, impact: required, reason: Parcel changes update the twin. }
+  - { from: infrastructure.parcels, to: energy.grid, impact: required, reason: Each parcel has an electrical capacity. }
+  - { from: infrastructure.parcels, to: assurance.fire-safety, impact: required, reason: Fire class limits per parcel. }
+  - { from: infrastructure.parcels, to: capital.funding, impact: required, reason: Proposals request funding. }
+  - {
+      from: infrastructure.digital-twin,
+      to: intelligence.context-engine,
+      impact: required,
+      reason: The Context Engine serves twin data to MCP.,
+    }
+  - { from: infrastructure.water, to: infrastructure.structure, impact: advisory, reason: Pipe routes. }
+  # Systems and intelligence
+  - { from: systems.network, to: systems.cybersecurity, impact: required, reason: Network changes change the attack surface. }
+  - { from: systems.observability, to: systems.cybersecurity, impact: required, reason: Sensors are network devices. }
+  - {
+      from: assurance.surveillance,
+      to: governance.abac-policy,
+      impact: required,
+      reason: Footage access is governed by ABAC rules.,
+    }
+  - { from: assurance.surveillance, to: systems.network, impact: required, reason: Cameras use the site network. }
+  - { from: core.identity, to: governance.abac-policy, impact: required, reason: Engine must match the constitution's policy. }
+  - { from: core.identity, to: systems.cybersecurity, impact: required, reason: Authorisation code is security-critical. }
+  - { from: core.mcp-gateway, to: core.identity, impact: required, reason: Every MCP call is authorised by the engine. }
+  - { from: core.mcp-gateway, to: intelligence.context-engine, impact: advisory, reason: Shared context contracts. }
+  - {
+      from: intelligence.context-engine,
+      to: core.identity,
+      impact: required,
+      reason: Context must be filtered by what each project may see.,
+    }
+  - { from: core.validation, to: assurance.risk-registry, impact: advisory, reason: Validation rules encode risk controls. }
+  - { from: core.finance, to: capital.escrow, impact: required, reason: Funding rules and escrow must agree. }
+  - { from: core.readiness, to: governance.phase-map, impact: required, reason: Readiness implements the phase map. }
+  - { from: core.governance, to: governance.constitution, impact: required, reason: Voting implements the constitution. }
+  - { from: core.ledger, to: assurance.risk-registry, impact: advisory, reason: The ledger is audit evidence. }
+  # Governance and capital
+  - { from: governance.abac-policy, to: core.identity, impact: required, reason: The engine must implement policy changes. }
+  - { from: governance.constitution, to: governance.abac-policy, impact: advisory, reason: Policy follows the constitution. }
+  - { from: capital.escrow, to: systems.cybersecurity, impact: required, reason: Contract changes are security-critical. }
+  - { from: capital.escrow, to: assurance.risk-registry, impact: required, reason: Money-handling code needs independent audit. }
+  - { from: capital.payouts, to: assurance.risk-registry, impact: advisory, reason: Payout register is audit evidence. }
+  - {
+      from: governance.org-config,
+      to: systems.cybersecurity,
+      impact: required,
+      reason: Org settings,
+      rulesets and the gate are security controls.,
+    }

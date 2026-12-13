@@ -1,0 +1,162 @@
+# Required checks per project type, from the most specific type to the most general.
+#
+# A pull request's project types come from its `type:*` labels, otherwise from the repository's default
+# type (repos.yaml), and a pull request that only touches documentation paths is `documentation`.
+# Each type inherits the checks of the types it extends; when the same check appears more than once, the
+# most specific type's settings win. The gate then adds the checks of every sector the dependency graph
+# marks as affected.
+#
+# Check kinds:
+#   ci        a check run with this name must have succeeded on the pull request's head commit
+#   review    approvals on the head commit from members of the listed teams (author never counts)
+#   evidence  the pull request must add or change files matching these paths
+#   ruleset   enforced by an organization ruleset; listed here so the gate summary shows it
+docsPaths: ['**/*.md', 'docs/**', '.github/ISSUE_TEMPLATE/**', 'LICENSE', '.gitignore']
+checks:
+  # General
+  ruleset.signed-commits: { kind: ruleset, title: Signed commits }
+  ruleset.code-scanning: { kind: ruleset, title: CodeQL code scanning has no high alerts }
+  ruleset.codeowners: { kind: ruleset, title: Code owner approval }
+  ci.secrets: { kind: ruleset, title: Secret scanning push protection }
+  ci.dependency-review: { kind: ci, name: lathonia/dependency-review, title: No new vulnerable or disallowed dependencies }
+  review.maintainers:
+    { kind: review, teams: ['@sector-maintainers'], min: 1, fallback: founders, title: Sector maintainer approval }
+  # Software
+  ci.lint: { kind: ci, name: lathonia/lint, title: Format and lint }
+  ci.test: { kind: ci, name: lathonia/test, title: Tests }
+  ci.build: { kind: ci, name: lathonia/build, title: Build }
+  review.security: { kind: review, teams: [security], min: 1, title: Security review }
+  # Hardware and physical work
+  ci.cad: { kind: ci, name: lathonia/cad-validation, title: CAD models open and match the drawing register }
+  ci.compatibility: { kind: ci, name: lathonia/twin-compatibility, title: Fits the Digital Twin (dimensions, zones, interfaces) }
+  ci.bom: { kind: ci, name: lathonia/bom-cost, title: Bill of materials and cost estimate }
+  ci.energy-budget: { kind: ci, name: lathonia/energy-budget, title: Energy requirements within capacity }
+  ci.environmental: { kind: ci, name: lathonia/environmental, title: Environmental assessment }
+  ci.simulation: { kind: ci, name: lathonia/simulation, title: Simulation passes }
+  evidence.test-results: { kind: evidence, paths: ['evidence/tests/**'], title: Test results attached }
+  evidence.safe-state: { kind: evidence, paths: ['evidence/safe-state/**'], title: Return-to-safe-state plan }
+  review.independent-safety:
+    { kind: review, teams: [independent-assurance], min: 1, independent: true, title: Independent safety review }
+  review.licensed-engineer:
+    {
+      kind: review,
+      teams: [infrastructure-maintainers],
+      min: 1,
+      title: Licensed engineer sign-off,
+      note: Reviewer's licence is verified before team membership.,
+    }
+  review.management: { kind: review, teams: [governance], min: 1, title: Management approval to merge into the official line }
+  # Parcels and proposals
+  ci.package: { kind: ci, name: lathonia/package-validation, title: Proposal package is complete and valid }
+  ci.parcel-rules: { kind: ci, name: lathonia/parcel-rules, title: Within the parcel's height, fire class, power and load limits }
+  ci.margin: { kind: ci, name: lathonia/margin-rule, title: 40 % gross margin rule }
+  review.shareholder-vote:
+    {
+      kind: review,
+      teams: [shareholders],
+      min: 3,
+      fallback: founders,
+      title: Shareholder vote,
+      note: In Genesis,
+      while the shareholders team is empty,
+      founders stand in.,
+    }
+  # Governance
+  ci.policy-tests: { kind: ci, name: lathonia/policy-tests, title: RBAC, ABAC and separation-of-duties tests }
+  review.legal: { kind: review, teams: [legal], min: 1, title: Legal review }
+  ci.graph: { kind: ci, name: lathonia/org-config, title: Org config validates and generated files are current }
+  # Capital
+  ci.contract-tests: { kind: ci, name: lathonia/contract-tests, title: Contract tests }
+  ci.contract-analysis: { kind: ci, name: lathonia/contract-analysis, title: Contract static analysis }
+  review.accounting: { kind: review, teams: [accounting], min: 1, distinct: payout, title: Accounting approval }
+  review.operations: { kind: review, teams: [operations], min: 1, distinct: payout, title: Operations approval }
+  evidence.milestone:
+    { kind: evidence, paths: ['evidence/milestones/**', 'payouts/**'], title: Milestone evidence and payout record }
+  # Assurance and capabilities
+  ci.readiness: { kind: ci, name: lathonia/readiness-evidence, title: Readiness evidence is complete and current }
+  review.assurance: { kind: review, teams: [assurance-maintainers], min: 1, title: Assurance sign-off }
+types:
+  any:
+    description: Every pull request in the organization.
+    checks: [ruleset.signed-commits, ci.secrets, ruleset.codeowners, ci.dependency-review, review.maintainers]
+  documentation:
+    description: Documentation only.
+    extends: [any]
+    checks: []
+  software:
+    description: Code that runs.
+    extends: [any]
+    checks: [ci.lint, ci.test, ci.build, ruleset.code-scanning]
+  hardware:
+    description: Anything that will be built, bought or installed.
+    extends: [any]
+    checks:
+      [ci.cad, ci.compatibility, ci.bom, evidence.test-results, evidence.safe-state, review.independent-safety, review.management]
+  iot-device:
+    description: Connected device or sensor.
+    extends: [hardware, software]
+    checks: [ci.energy-budget, review.security]
+  robotics-machine:
+    description: New or changed machine.
+    extends: [iot-device]
+    checks: [ci.simulation, ci.environmental]
+  energy-system:
+    description: Generation, storage, distribution or heating.
+    extends: [hardware]
+    checks: [ci.energy-budget, review.licensed-engineer]
+  infrastructure-change:
+    description: Buildings, structure, water, living willow.
+    extends: [hardware]
+    checks: [ci.environmental, review.licensed-engineer]
+  parcel-proposal:
+    description: A tenant or project proposal for one parcel (for example a café).
+    extends: [hardware]
+    checks: [ci.package, ci.parcel-rules, ci.margin, review.shareholder-vote]
+  capability-unlock:
+    description: Evidence that a capability of the readiness engine is ready.
+    extends: [any]
+    checks: [ci.readiness, review.assurance, review.independent-safety]
+  assurance-review:
+    description: Audit, risk or certification work.
+    extends: [any]
+    checks: [review.independent-safety]
+  funding-proposal:
+    description: Funding request or investor-facing material.
+    extends: [any]
+    checks: [ci.margin, review.legal, review.management]
+  smart-contract:
+    description: Escrow and payout contracts.
+    extends: [software]
+    checks: [ci.contract-tests, ci.contract-analysis, review.security, review.independent-safety]
+  payout:
+    description: Release of a milestone from escrow. Two different people approve.
+    extends: [any]
+    checks: [evidence.milestone, review.accounting, review.operations]
+  policy-change:
+    description: Constitution, ABAC policy or phase map.
+    extends: [any]
+    checks: [ci.policy-tests, review.legal, review.shareholder-vote]
+  org-config:
+    description: Organization settings, rulesets, teams, graph and the gate.
+    extends: [software]
+    checks: [ci.graph, review.security]
+# Checks added for every sector the dependency graph marks as affected by a required impact.
+sectorChecks:
+  robotics: [review.affected-maintainers]
+  botanics: [review.affected-maintainers, ci.environmental]
+  intelligence: [review.affected-maintainers]
+  infrastructure: [review.affected-maintainers, ci.compatibility]
+  systems: [review.affected-maintainers]
+  energy: [review.affected-maintainers, ci.energy-budget]
+  assurance: [review.affected-maintainers, review.independent-safety]
+  capital: [review.affected-maintainers]
+  governance: [review.affected-maintainers]
+# Extra checks whenever sensitive paths change, whatever the project type. A pull request that edits
+# workflows could otherwise fake a required check, so the security team must approve it.
+pathChecks:
+  - paths: ['.github/workflows/**', '.github/actions/**', 'action.yml', 'action.yaml']
+    checks: [review.security]
+  - paths: ['.github/CODEOWNERS', 'CODEOWNERS', 'docs/CODEOWNERS']
+    checks: [review.security, review.management]
+  - paths: ['package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', '**/package-lock.json']
+    checks: [ci.dependency-review]

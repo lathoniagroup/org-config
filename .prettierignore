@@ -1,0 +1,4 @@
+gate/dist/
+gate/config.json
+generated/
+package-lock.json

@@ -1,0 +1,92 @@
+# Lathonia GitHub organization settings. Applied by `bash setup.sh` (see README).
+# Every feature carries the plan it needs; the planner skips what the configured plan lacks and says so.
+#
+# The organization's GitHub login. This is the only place it is written: every file, team mention,
+# workflow and action reference is generated from it. The company is still called Lathonia (displayName).
+org: lathoniagroup
+displayName: Lathonia
+description: Lathonia group — an open industrial company built in the open, one sector at a time.
+# free | team | enterprise. Run `npm run features` to see what the chosen plan gives and skips.
+# Team adds rulesets, branch protection, wiki and environments on private repositories.
+plan: free
+# public | private. On the Free plan, branch rules, wiki and environment reviewers only work on public
+# repositories. .github-private (the members-only profile) always stays private.
+repositoryVisibility: public
+# Paid add-ons for private repositories (GitHub Secret Protection / GitHub Code Security).
+# They can only be bought on Team or Enterprise, so they stay false on Free.
+addons:
+  secretProtection: false
+  codeSecurity: false
+settings:
+  default_repository_permission: none
+  members_can_create_repositories: false
+  members_can_create_public_repositories: false
+  members_can_create_private_repositories: false
+  members_can_create_pages: false
+  members_can_create_public_pages: false
+  members_can_fork_private_repositories: false
+  web_commit_signoff_required: true
+  deploy_keys_enabled_for_repositories: false
+  has_organization_projects: true
+  has_repository_projects: true
+actions:
+  enabled_repositories: all
+  allowed_actions: selected
+  sha_pinning_required: true
+  selected:
+    github_owned_allowed: true
+    verified_allowed: false
+    patterns_allowed:
+      - aws-actions/configure-aws-credentials@*
+      - ossf/scorecard-action@*
+      - step-security/harden-runner@*
+  workflowPermissions:
+    default_workflow_permissions: read
+    can_approve_pull_request_reviews: false
+  # OIDC: every token's subject names repo, environment/ref and the exact reusable workflow,
+  # so a cloud trust policy can pin who may assume a role.
+  oidcSubjectClaims: [repo, context, job_workflow_ref]
+customProperties:
+  - name: sector
+    value_type: single_select
+    required: true
+    default_value: systems
+    allowed_values: [governance, robotics, botanics, intelligence, infrastructure, systems, energy, assurance, capital]
+    description: Sister company (sector) that owns the repository.
+  - name: repo-kind
+    value_type: single_select
+    required: true
+    default_value: module
+    allowed_values: [org, governance, core, sector, capability, parcel, contracts, module]
+    description: What the repository is in the Lathonia model.
+  - name: risk-tier
+    value_type: single_select
+    required: true
+    default_value: medium
+    allowed_values: [low, medium, high, critical]
+    description: Drives how many approvals and which rulesets apply.
+  - name: physical-impact
+    value_type: true_false
+    required: true
+    default_value: 'false'
+    description: True when a merge can lead to something being built, installed or switched on.
+  - name: lifecycle-phase
+    value_type: single_select
+    required: false
+    allowed_values: [Genesis, Foundation, Infrastructure, Assurance, Operational, Commercial, Expansion]
+    description: Phase in which the capability or parcel unlocks.
+securityConfiguration:
+  name: Lathonia baseline
+  description: Dependency graph, Dependabot, secret scanning with push protection, CodeQL default setup.
+  settings:
+    dependency_graph: enabled
+    dependency_graph_autosubmit_action: enabled
+    dependabot_alerts: enabled
+    dependabot_security_updates: enabled
+    code_scanning_default_setup: enabled
+    secret_scanning: enabled
+    secret_scanning_push_protection: enabled
+    secret_scanning_validity_checks: enabled
+    secret_scanning_non_provider_patterns: enabled
+    private_vulnerability_reporting: enabled
+    enforcement: enforced

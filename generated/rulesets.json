@@ -1,0 +1,306 @@
+[
+  {
+    "name": "lathonia-default-branch",
+    "needs": "team",
+    "why": "Every default branch: pull requests only, signed linear history, code owners, the Lathonia gate.",
+    "target": "branch",
+    "enforcement": "active",
+    "bypass": [
+      {
+        "team": "founders",
+        "mode": "pull_request"
+      }
+    ],
+    "conditions": {
+      "repository_name": {
+        "include": [
+          "~ALL"
+        ],
+        "exclude": [],
+        "protected": true
+      },
+      "ref_name": {
+        "include": [
+          "~DEFAULT_BRANCH"
+        ],
+        "exclude": []
+      }
+    },
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "required_linear_history"
+      },
+      {
+        "type": "required_signatures"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 1,
+          "dismiss_stale_reviews_on_push": true,
+          "require_code_owner_review": true,
+          "require_last_push_approval": true,
+          "required_review_thread_resolution": true,
+          "allowed_merge_methods": [
+            "squash"
+          ]
+        }
+      },
+      {
+        "type": "workflows",
+        "parameters": {
+          "do_not_enforce_on_create": true,
+          "workflows": [
+            {
+              "repository_id": {
+                "repoId": "org-config"
+              },
+              "path": ".github/workflows/gate.yml",
+              "ref": "refs/heads/main"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "lathonia-critical",
+    "needs": "team",
+    "why": "Critical repositories (risk-tier critical): two approvals.",
+    "target": "branch",
+    "enforcement": "active",
+    "bypass": [
+      {
+        "team": "founders",
+        "mode": "pull_request"
+      }
+    ],
+    "conditions": {
+      "repository_property": {
+        "include": [
+          {
+            "name": "risk-tier",
+            "property_values": [
+              "critical"
+            ],
+            "source": "custom"
+          }
+        ],
+        "exclude": []
+      },
+      "ref_name": {
+        "include": [
+          "~DEFAULT_BRANCH"
+        ],
+        "exclude": []
+      }
+    },
+    "rules": [
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 2,
+          "dismiss_stale_reviews_on_push": true,
+          "require_code_owner_review": true,
+          "require_last_push_approval": true,
+          "required_review_thread_resolution": true,
+          "allowed_merge_methods": [
+            "squash"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "lathonia-release-branches",
+    "needs": "team",
+    "why": "release/* branches are approved technical specifications.",
+    "target": "branch",
+    "enforcement": "active",
+    "bypass": [],
+    "conditions": {
+      "repository_name": {
+        "include": [
+          "~ALL"
+        ],
+        "exclude": [],
+        "protected": true
+      },
+      "ref_name": {
+        "include": [
+          "refs/heads/release/**"
+        ],
+        "exclude": []
+      }
+    },
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "required_signatures"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 2,
+          "dismiss_stale_reviews_on_push": true,
+          "require_code_owner_review": true,
+          "require_last_push_approval": true,
+          "required_review_thread_resolution": true,
+          "allowed_merge_methods": [
+            "squash"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "lathonia-release-tags",
+    "needs": "team",
+    "why": "Version tags are immutable and only maintainers create them.",
+    "target": "tag",
+    "enforcement": "active",
+    "bypass": [
+      {
+        "role": "maintain",
+        "mode": "always"
+      },
+      {
+        "team": "founders",
+        "mode": "always"
+      }
+    ],
+    "conditions": {
+      "repository_name": {
+        "include": [
+          "~ALL"
+        ],
+        "exclude": [],
+        "protected": true
+      },
+      "ref_name": {
+        "include": [
+          "refs/tags/v*",
+          "refs/tags/gate-v*"
+        ],
+        "exclude": []
+      }
+    },
+    "rules": [
+      {
+        "type": "creation"
+      },
+      {
+        "type": "update"
+      },
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "required_signatures"
+      }
+    ]
+  },
+  {
+    "name": "lathonia-push-protection",
+    "needs": "team",
+    "why": "Keys, environment files and large binaries never enter any branch.",
+    "target": "push",
+    "enforcement": "active",
+    "bypass": [],
+    "conditions": {
+      "repository_name": {
+        "include": [
+          "~ALL"
+        ],
+        "exclude": []
+      }
+    },
+    "rules": [
+      {
+        "type": "file_path_restriction",
+        "parameters": {
+          "restricted_file_paths": [
+            "**/*.pem",
+            "**/*.key",
+            "**/id_rsa*",
+            "**/id_ed25519*",
+            "**/.env",
+            "**/.env.*",
+            "**/*.p12",
+            "**/*.pfx",
+            "**/*.keystore",
+            "**/*.tfstate"
+          ]
+        }
+      },
+      {
+        "type": "max_file_size",
+        "parameters": {
+          "max_file_size": 50
+        }
+      },
+      {
+        "type": "file_extension_restriction",
+        "parameters": {
+          "restricted_file_extensions": [
+            ".exe",
+            ".dll",
+            ".msi",
+            ".dmg"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "lathonia-metadata",
+    "needs": "enterprise",
+    "why": "Branch names and commit messages follow the contribution conventions.",
+    "target": "branch",
+    "enforcement": "active",
+    "bypass": [],
+    "conditions": {
+      "repository_name": {
+        "include": [
+          "~ALL"
+        ],
+        "exclude": [],
+        "protected": true
+      },
+      "ref_name": {
+        "include": [
+          "~ALL"
+        ],
+        "exclude": [
+          "~DEFAULT_BRANCH",
+          "refs/heads/release/**",
+          "refs/heads/gh-readonly-queue/**",
+          "refs/heads/dependabot/**",
+          "refs/heads/org-config/**"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "branch_name_pattern",
+        "parameters": {
+          "name": "Branch name",
+          "operator": "regex",
+          "pattern": "^(feat|fix|docs|proposal|payout|evidence|chore|security)/[a-z0-9._-]+$",
+          "negate": false
+        }
+      }
+    ]
+  }
+]

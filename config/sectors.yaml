@@ -1,0 +1,85 @@
+# Sectors are sister companies of the Lathonia group. Each one is a specialised way into the same
+# company: its own repositories, tools, data, MCP context and guardrails, never a silo.
+sectors:
+  - id: governance
+    name: Governance
+    purpose: Constitution, corporate decisions, capital allocation and the official main line.
+    maintainersTeam: governance-maintainers
+    resources: [Constitution, ABAC policy, Phase map, Decision register]
+    mcp: { server: governance-mcp, scopes: [constitution:read, decisions:read] }
+    guardrails:
+      - Constitution changes need a shareholder vote recorded as pull request reviews.
+      - No single person can both approve and execute a capital decision.
+  - id: robotics
+    name: Robotics
+    purpose: Machines that maintain vegetation, move material and inspect the site.
+    maintainersTeam: robotics-maintainers
+    resources: [Machine specifications, CAD library, Simulation environment, Maintenance history]
+    mcp: { server: robotics-mcp, scopes: [twin:robotics:read, cad:read, maintenance:read] }
+    guardrails:
+      - Every machine change passes simulation, energy and independent safety review.
+      - Physical changes reach the site only through a deployment with inspection evidence.
+  - id: botanics
+    name: Botanics
+    purpose: Living willow structures, vegetation, irrigation and soil.
+    maintainersTeam: botanics-maintainers
+    resources: [Plant registry, Irrigation plans, Growth measurements, Soil data]
+    mcp: { server: botanics-mcp, scopes: [twin:botanics:read, sensors:vegetation:read] }
+    guardrails:
+      - Changes to living structure need an environmental assessment.
+      - Fire-safety distances around vegetation are never waived.
+  - id: intelligence
+    name: Intelligence
+    purpose: Data, AI agents, the Context Engine and the MCP Gateway.
+    maintainersTeam: intelligence-maintainers
+    resources: [Context Engine, MCP Gateway, Data catalogue, Model registry]
+    mcp: { server: intelligence-mcp, scopes: [context:read, catalogue:read] }
+    guardrails:
+      - MCP is controlled access to authoritative sources, never a source of truth itself.
+      - Each MCP gets only the context its project is allowed to see.
+  - id: infrastructure
+    name: Infrastructure
+    purpose: Buildings, parcels, structure, water, roads and the Digital Twin Registry.
+    maintainersTeam: infrastructure-maintainers
+    resources: [Digital Twin Registry, Drawings and versions, Spatial zones, Permits]
+    mcp: { server: infrastructure-mcp, scopes: [twin:read, drawings:read, zones:read] }
+    guardrails:
+      - Structural and fire-safety review by licensed engineers before any build.
+      - A physical change cannot be reverted like a commit, so each one has a return-to-safe-state plan.
+  - id: systems
+    name: Systems
+    purpose: Software platform, identity and ABAC, networks, cybersecurity and observability.
+    maintainersTeam: systems-maintainers
+    resources: [Platform, Identity and ABAC, Network plans, Observability]
+    mcp: { server: systems-mcp, scopes: [platform:read, network:read] }
+    guardrails:
+      - Least privilege, signed commits, no long-lived secrets.
+      - Security-sensitive changes need the security team.
+  - id: energy
+    name: Energy
+    purpose: Generation, storage, distribution and heating.
+    maintainersTeam: energy-maintainers
+    resources: [Load model, Grid connection, Storage, Heating plans]
+    mcp: { server: energy-mcp, scopes: [twin:energy:read, meters:read] }
+    guardrails:
+      - Every new consumer is checked against capacity per parcel.
+      - Electrical work is attested by a licensed electrical engineer.
+  - id: assurance
+    name: Assurance
+    purpose: Security and independent validation.
+    maintainersTeam: assurance-maintainers
+    resources: [Risk Registry, Audit evidence, Certificate registry, Approved security tests, Compliance MCP]
+    mcp: { server: compliance-mcp, scopes: [risk:read, audit:read, certificates:read] }
+    guardrails:
+      - Audit independence, legal compliance, accountability and separation of duties.
+      - An assurance reviewer never signs off work from their own sector.
+  - id: capital
+    name: Capital
+    purpose: Funding, escrow, payouts and investor relations.
+    maintainersTeam: capital-maintainers
+    resources: [Escrow contracts, Funding pipeline, Payout register, Cap table]
+    mcp: { server: capital-mcp, scopes: [escrow:read, funding:read] }
+    guardrails:
+      - Money moves only out of escrow, milestone by milestone.
+      - Every payout needs two different approvals, from accounting and from operations.
+      - Securities, KYC and AML legal work comes before any real money.

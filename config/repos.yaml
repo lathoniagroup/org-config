@@ -1,0 +1,125 @@
+# Every repository in the organization. Visibility comes from `repositoryVisibility` in org.yaml;
+# .github-private is always private. `type` is the default project type used by the
+# merge gate when a pull request carries no `type:*` label (see check-matrix.yaml).
+defaults:
+  has_issues: true
+  has_projects: true
+  has_wiki: false
+  has_discussions: false
+  allow_squash_merge: true
+  allow_merge_commit: false
+  allow_rebase_merge: false
+  allow_auto_merge: true
+  delete_branch_on_merge: true
+  web_commit_signoff_required: true
+  squash_merge_commit_title: PR_TITLE
+  squash_merge_commit_message: PR_BODY
+repos:
+  - name: .github
+    description: Shared community files, issue and PR templates, reusable workflows.
+    sector: governance
+    kind: org
+    risk: high
+    type: org-config
+    teams: { founders: admin, governance-maintainers: maintain, security: write }
+  - name: .github-private
+    description: Member-only organization profile.
+    sector: governance
+    kind: org
+    risk: medium
+    type: documentation
+    teams: { founders: admin, governance-maintainers: maintain }
+  - name: org-config
+    description: The organization as code, the enterprise dependency graph and the merge gate.
+    sector: governance
+    kind: org
+    risk: critical
+    type: org-config
+    actionsAccess: organization
+    teams: { founders: admin, security: write, governance-maintainers: write, contributors: read }
+  - name: constitution
+    description: Constitution, ABAC rules and the phase map from Genesis to Expansion.
+    sector: governance
+    kind: governance
+    risk: critical
+    type: policy-change
+    has_wiki: true
+    has_discussions: true
+    teams: { founders: admin, governance-maintainers: maintain, shareholders: triage, legal: write, contributors: read }
+  - name: platform
+    description: Lathonia Core — identity and ABAC, readiness, proposals, ledger, MCP server and web app.
+    sector: systems
+    kind: core
+    risk: high
+    type: software
+    environments:
+      - name: staging
+        branches: [main]
+      - name: production
+        branches: [main]
+        reviewers: [systems-maintainers, security]
+        preventSelfReview: true
+        waitTimerMinutes: 15
+    teams: { founders: admin, systems-maintainers: maintain, security: write, systems-contributors: write, contributors: read }
+  - name: contracts
+    description: Escrow smart contracts and the payout register. Two different approvals per payout.
+    sector: capital
+    kind: contracts
+    risk: critical
+    type: smart-contract
+    physical: false
+    environments:
+      - name: testnet
+        branches: [main]
+      - name: payout-accounting
+        branches: [main]
+        reviewers: [accounting]
+        preventSelfReview: true
+      - name: payout-operations
+        branches: [main]
+        reviewers: [operations]
+        preventSelfReview: true
+    teams:
+      {
+        founders: admin,
+        capital-maintainers: maintain,
+        accounting: write,
+        operations: write,
+        security: write,
+        contributors: read,
+      }
+sectorRepos:
+  # One repository per sister company: its workspace, open projects and sector-specific tools.
+  defaults: { kind: sector, risk: high, has_wiki: true, has_discussions: true }
+  repos:
+    - { name: robotics, sector: robotics, type: robotics-machine, physical: true }
+    - { name: botanics, sector: botanics, type: infrastructure-change, physical: true }
+    - { name: intelligence, sector: intelligence, type: software }
+    - { name: infrastructure, sector: infrastructure, type: infrastructure-change, physical: true }
+    - { name: systems, sector: systems, type: software }
+    - { name: energy, sector: energy, type: energy-system, physical: true }
+    - { name: assurance, sector: assurance, type: assurance-review }
+    - { name: capital, sector: capital, type: funding-proposal }
+capabilityRepos:
+  # One repository per capability of the readiness engine. A capability unlocks when its checks pass.
+  defaults: { kind: capability, risk: high, type: capability-unlock }
+  repos:
+    - { id: legal_structure, sector: governance, phase: Foundation }
+    - { id: accounting, sector: capital, phase: Foundation }
+    - { id: financial_infrastructure, sector: capital, phase: Foundation }
+    - { id: operations_management, sector: systems, phase: Foundation }
+    - { id: electrical, sector: energy, phase: Infrastructure, physical: true }
+    - { id: plumbing, sector: infrastructure, phase: Infrastructure, physical: true }
+    - { id: network, sector: systems, phase: Infrastructure, physical: true }
+    - { id: vegetation, sector: botanics, phase: Infrastructure, physical: true }
+    - { id: fire_safety, sector: assurance, phase: Assurance, physical: true, risk: critical }
+    - { id: cybersecurity, sector: systems, phase: Assurance }
+    - { id: surveillance_4k, sector: assurance, phase: Assurance, physical: true }
+    - { id: robotics, sector: robotics, phase: Operational, physical: true }
+    - { id: commercial_sales, sector: capital, phase: Commercial }
+    - { id: expansion_readiness, sector: governance, phase: Expansion }
+parcelRepos:
+  # One repository per parcel. A proposal (for example a café) is a pull request with a package that CI
+  # checks against that parcel's rules.
+  defaults: { kind: parcel, sector: infrastructure, risk: high, type: parcel-proposal, physical: true }
+  parcels: [A-01, A-02, A-03, A-04, B-01, B-02, C-01, C-02, T-01]

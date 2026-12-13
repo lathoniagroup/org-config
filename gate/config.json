@@ -1,0 +1,3537 @@
+{
+  "org": {
+    "org": "lathoniagroup",
+    "displayName": "Lathonia",
+    "description": "Lathonia group — an open industrial company built in the open, one sector at a time.",
+    "plan": "free",
+    "genesisMode": true,
+    "repositoryVisibility": "public",
+    "addons": {
+      "secretProtection": false,
+      "codeSecurity": false
+    },
+    "settings": {
+      "default_repository_permission": "none",
+      "members_can_create_repositories": false,
+      "members_can_create_public_repositories": false,
+      "members_can_create_private_repositories": false,
+      "members_can_create_pages": false,
+      "members_can_create_public_pages": false,
+      "members_can_fork_private_repositories": false,
+      "web_commit_signoff_required": true,
+      "deploy_keys_enabled_for_repositories": false,
+      "has_organization_projects": true,
+      "has_repository_projects": true
+    },
+    "actions": {
+      "enabled_repositories": "all",
+      "allowed_actions": "selected",
+      "sha_pinning_required": true,
+      "selected": {
+        "github_owned_allowed": true,
+        "verified_allowed": false,
+        "patterns_allowed": [
+          "aws-actions/configure-aws-credentials@*",
+          "ossf/scorecard-action@*",
+          "step-security/harden-runner@*"
+        ]
+      },
+      "workflowPermissions": {
+        "default_workflow_permissions": "read",
+        "can_approve_pull_request_reviews": false
+      },
+      "oidcSubjectClaims": [
+        "repo",
+        "context",
+        "job_workflow_ref"
+      ]
+    },
+    "customProperties": [
+      {
+        "name": "sector",
+        "value_type": "single_select",
+        "required": true,
+        "default_value": "systems",
+        "allowed_values": [
+          "governance",
+          "robotics",
+          "botanics",
+          "intelligence",
+          "infrastructure",
+          "systems",
+          "energy",
+          "assurance",
+          "capital"
+        ],
+        "description": "Sister company (sector) that owns the repository."
+      },
+      {
+        "name": "repo-kind",
+        "value_type": "single_select",
+        "required": true,
+        "default_value": "module",
+        "allowed_values": [
+          "org",
+          "governance",
+          "core",
+          "sector",
+          "capability",
+          "parcel",
+          "contracts",
+          "module"
+        ],
+        "description": "What the repository is in the Lathonia model."
+      },
+      {
+        "name": "risk-tier",
+        "value_type": "single_select",
+        "required": true,
+        "default_value": "medium",
+        "allowed_values": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "description": "Drives how many approvals and which rulesets apply."
+      },
+      {
+        "name": "physical-impact",
+        "value_type": "true_false",
+        "required": true,
+        "default_value": "false",
+        "description": "True when a merge can lead to something being built, installed or switched on."
+      },
+      {
+        "name": "lifecycle-phase",
+        "value_type": "single_select",
+        "required": false,
+        "allowed_values": [
+          "Genesis",
+          "Foundation",
+          "Infrastructure",
+          "Assurance",
+          "Operational",
+          "Commercial",
+          "Expansion"
+        ],
+        "description": "Phase in which the capability or parcel unlocks."
+      }
+    ],
+    "securityConfiguration": {
+      "name": "Lathonia baseline",
+      "description": "Dependency graph, Dependabot, secret scanning with push protection, CodeQL default setup.",
+      "settings": {
+        "dependency_graph": "enabled",
+        "dependency_graph_autosubmit_action": "enabled",
+        "dependabot_alerts": "enabled",
+        "dependabot_security_updates": "enabled",
+        "code_scanning_default_setup": "enabled",
+        "secret_scanning": "enabled",
+        "secret_scanning_push_protection": "enabled",
+        "secret_scanning_validity_checks": "enabled",
+        "secret_scanning_non_provider_patterns": "enabled",
+        "private_vulnerability_reporting": "enabled",
+        "enforcement": "enforced"
+      }
+    }
+  },
+  "teams": [
+    {
+      "slug": "founders",
+      "name": "Founders",
+      "description": "Founder and chief systems architect. Keeps the constitution and the main line.",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "governance",
+      "name": "Governance",
+      "description": "Strategic decisions, capital and merge approval for the official line.",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "shareholders",
+      "name": "Shareholders",
+      "description": "Vote on constitution changes and funded proposals through pull request reviews.",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "legal",
+      "name": "Legal",
+      "description": "Licensed lawyers. Identity and licence checked outside GitHub before membership.",
+      "verified": true,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "accounting",
+      "name": "Accounting",
+      "description": "Licensed accountants. First of the two different approvals on every payout.",
+      "verified": true,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "operations",
+      "name": "Operations",
+      "description": "Operations management. Second of the two different approvals on every payout.",
+      "verified": true,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "security",
+      "name": "Security",
+      "description": "Security engineering, incident response and authorised penetration testing.",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "independent-assurance",
+      "name": "Independent Assurance",
+      "description": "Independent safety and audit reviewers. Never reviews work from their own sector.",
+      "verified": true,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "contributors",
+      "name": "Contributors",
+      "description": "Global contributor network. Engineers, researchers, developers and experts contributing to any sector.",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "governance-sector",
+      "name": "Governance Sector",
+      "description": "Constitution, policy and corporate decisions.",
+      "sector": "governance",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": [
+        "governance-maintainers",
+        "governance-contributors"
+      ]
+    },
+    {
+      "slug": "governance-maintainers",
+      "name": "Governance Maintainers",
+      "description": "",
+      "sector": "governance",
+      "role": "maintainers",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "governance-contributors",
+      "name": "Governance Contributors",
+      "description": "Contributors drafting policy and governance work.",
+      "sector": "governance",
+      "role": "contributors",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "robotics",
+      "name": "Robotics",
+      "description": "Sister company Robotics. Parent team of its maintainers and contributors.",
+      "sector": "robotics",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": [
+        "robotics-maintainers",
+        "robotics-contributors"
+      ]
+    },
+    {
+      "slug": "robotics-maintainers",
+      "name": "Robotics Maintainers",
+      "description": "Owns Robotics repositories, reviews and merges work in this sector.",
+      "sector": "robotics",
+      "role": "maintainers",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "robotics-contributors",
+      "name": "Robotics Contributors",
+      "description": "Contributors working on Robotics projects.",
+      "sector": "robotics",
+      "role": "contributors",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "botanics",
+      "name": "Botanics",
+      "description": "Sister company Botanics. Parent team of its maintainers and contributors.",
+      "sector": "botanics",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": [
+        "botanics-maintainers",
+        "botanics-contributors"
+      ]
+    },
+    {
+      "slug": "botanics-maintainers",
+      "name": "Botanics Maintainers",
+      "description": "Owns Botanics repositories, reviews and merges work in this sector.",
+      "sector": "botanics",
+      "role": "maintainers",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "botanics-contributors",
+      "name": "Botanics Contributors",
+      "description": "Contributors working on Botanics projects.",
+      "sector": "botanics",
+      "role": "contributors",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "intelligence",
+      "name": "Intelligence",
+      "description": "Sister company Intelligence. Parent team of its maintainers and contributors.",
+      "sector": "intelligence",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": [
+        "intelligence-maintainers",
+        "intelligence-contributors"
+      ]
+    },
+    {
+      "slug": "intelligence-maintainers",
+      "name": "Intelligence Maintainers",
+      "description": "Owns Intelligence repositories, reviews and merges work in this sector.",
+      "sector": "intelligence",
+      "role": "maintainers",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "intelligence-contributors",
+      "name": "Intelligence Contributors",
+      "description": "Contributors working on Intelligence projects.",
+      "sector": "intelligence",
+      "role": "contributors",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "infrastructure",
+      "name": "Infrastructure",
+      "description": "Sister company Infrastructure. Parent team of its maintainers and contributors.",
+      "sector": "infrastructure",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": [
+        "infrastructure-maintainers",
+        "infrastructure-contributors"
+      ]
+    },
+    {
+      "slug": "infrastructure-maintainers",
+      "name": "Infrastructure Maintainers",
+      "description": "Owns Infrastructure repositories, reviews and merges work in this sector.",
+      "sector": "infrastructure",
+      "role": "maintainers",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "infrastructure-contributors",
+      "name": "Infrastructure Contributors",
+      "description": "Contributors working on Infrastructure projects.",
+      "sector": "infrastructure",
+      "role": "contributors",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "systems",
+      "name": "Systems",
+      "description": "Sister company Systems. Parent team of its maintainers and contributors.",
+      "sector": "systems",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": [
+        "systems-maintainers",
+        "systems-contributors"
+      ]
+    },
+    {
+      "slug": "systems-maintainers",
+      "name": "Systems Maintainers",
+      "description": "Owns Systems repositories, reviews and merges work in this sector.",
+      "sector": "systems",
+      "role": "maintainers",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "systems-contributors",
+      "name": "Systems Contributors",
+      "description": "Contributors working on Systems projects.",
+      "sector": "systems",
+      "role": "contributors",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "energy",
+      "name": "Energy",
+      "description": "Sister company Energy. Parent team of its maintainers and contributors.",
+      "sector": "energy",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": [
+        "energy-maintainers",
+        "energy-contributors"
+      ]
+    },
+    {
+      "slug": "energy-maintainers",
+      "name": "Energy Maintainers",
+      "description": "Owns Energy repositories, reviews and merges work in this sector.",
+      "sector": "energy",
+      "role": "maintainers",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "energy-contributors",
+      "name": "Energy Contributors",
+      "description": "Contributors working on Energy projects.",
+      "sector": "energy",
+      "role": "contributors",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "assurance",
+      "name": "Assurance",
+      "description": "Sister company Assurance. Parent team of its maintainers and contributors.",
+      "sector": "assurance",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": [
+        "assurance-maintainers",
+        "assurance-contributors"
+      ]
+    },
+    {
+      "slug": "assurance-maintainers",
+      "name": "Assurance Maintainers",
+      "description": "Owns Assurance repositories, reviews and merges work in this sector.",
+      "sector": "assurance",
+      "role": "maintainers",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "assurance-contributors",
+      "name": "Assurance Contributors",
+      "description": "Contributors working on Assurance projects.",
+      "sector": "assurance",
+      "role": "contributors",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "capital",
+      "name": "Capital",
+      "description": "Sister company Capital. Parent team of its maintainers and contributors.",
+      "sector": "capital",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": [
+        "capital-maintainers",
+        "capital-contributors"
+      ]
+    },
+    {
+      "slug": "capital-maintainers",
+      "name": "Capital Maintainers",
+      "description": "Owns Capital repositories, reviews and merges work in this sector.",
+      "sector": "capital",
+      "role": "maintainers",
+      "verified": false,
+      "maintainers": [
+        "saricital"
+      ],
+      "members": [],
+      "children": []
+    },
+    {
+      "slug": "capital-contributors",
+      "name": "Capital Contributors",
+      "description": "Contributors working on Capital projects.",
+      "sector": "capital",
+      "role": "contributors",
+      "verified": false,
+      "maintainers": [],
+      "members": [],
+      "children": []
+    }
+  ],
+  "sectors": [
+    {
+      "id": "governance",
+      "name": "Governance",
+      "purpose": "Constitution, corporate decisions, capital allocation and the official main line.",
+      "maintainersTeam": "governance-maintainers",
+      "resources": [
+        "Constitution",
+        "ABAC policy",
+        "Phase map",
+        "Decision register"
+      ],
+      "mcp": {
+        "server": "governance-mcp",
+        "scopes": [
+          "constitution:read",
+          "decisions:read"
+        ]
+      },
+      "guardrails": [
+        "Constitution changes need a shareholder vote recorded as pull request reviews.",
+        "No single person can both approve and execute a capital decision."
+      ]
+    },
+    {
+      "id": "robotics",
+      "name": "Robotics",
+      "purpose": "Machines that maintain vegetation, move material and inspect the site.",
+      "maintainersTeam": "robotics-maintainers",
+      "resources": [
+        "Machine specifications",
+        "CAD library",
+        "Simulation environment",
+        "Maintenance history"
+      ],
+      "mcp": {
+        "server": "robotics-mcp",
+        "scopes": [
+          "twin:robotics:read",
+          "cad:read",
+          "maintenance:read"
+        ]
+      },
+      "guardrails": [
+        "Every machine change passes simulation, energy and independent safety review.",
+        "Physical changes reach the site only through a deployment with inspection evidence."
+      ]
+    },
+    {
+      "id": "botanics",
+      "name": "Botanics",
+      "purpose": "Living willow structures, vegetation, irrigation and soil.",
+      "maintainersTeam": "botanics-maintainers",
+      "resources": [
+        "Plant registry",
+        "Irrigation plans",
+        "Growth measurements",
+        "Soil data"
+      ],
+      "mcp": {
+        "server": "botanics-mcp",
+        "scopes": [
+          "twin:botanics:read",
+          "sensors:vegetation:read"
+        ]
+      },
+      "guardrails": [
+        "Changes to living structure need an environmental assessment.",
+        "Fire-safety distances around vegetation are never waived."
+      ]
+    },
+    {
+      "id": "intelligence",
+      "name": "Intelligence",
+      "purpose": "Data, AI agents, the Context Engine and the MCP Gateway.",
+      "maintainersTeam": "intelligence-maintainers",
+      "resources": [
+        "Context Engine",
+        "MCP Gateway",
+        "Data catalogue",
+        "Model registry"
+      ],
+      "mcp": {
+        "server": "intelligence-mcp",
+        "scopes": [
+          "context:read",
+          "catalogue:read"
+        ]
+      },
+      "guardrails": [
+        "MCP is controlled access to authoritative sources, never a source of truth itself.",
+        "Each MCP gets only the context its project is allowed to see."
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure",
+      "purpose": "Buildings, parcels, structure, water, roads and the Digital Twin Registry.",
+      "maintainersTeam": "infrastructure-maintainers",
+      "resources": [
+        "Digital Twin Registry",
+        "Drawings and versions",
+        "Spatial zones",
+        "Permits"
+      ],
+      "mcp": {
+        "server": "infrastructure-mcp",
+        "scopes": [
+          "twin:read",
+          "drawings:read",
+          "zones:read"
+        ]
+      },
+      "guardrails": [
+        "Structural and fire-safety review by licensed engineers before any build.",
+        "A physical change cannot be reverted like a commit, so each one has a return-to-safe-state plan."
+      ]
+    },
+    {
+      "id": "systems",
+      "name": "Systems",
+      "purpose": "Software platform, identity and ABAC, networks, cybersecurity and observability.",
+      "maintainersTeam": "systems-maintainers",
+      "resources": [
+        "Platform",
+        "Identity and ABAC",
+        "Network plans",
+        "Observability"
+      ],
+      "mcp": {
+        "server": "systems-mcp",
+        "scopes": [
+          "platform:read",
+          "network:read"
+        ]
+      },
+      "guardrails": [
+        "Least privilege, signed commits, no long-lived secrets.",
+        "Security-sensitive changes need the security team."
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "purpose": "Generation, storage, distribution and heating.",
+      "maintainersTeam": "energy-maintainers",
+      "resources": [
+        "Load model",
+        "Grid connection",
+        "Storage",
+        "Heating plans"
+      ],
+      "mcp": {
+        "server": "energy-mcp",
+        "scopes": [
+          "twin:energy:read",
+          "meters:read"
+        ]
+      },
+      "guardrails": [
+        "Every new consumer is checked against capacity per parcel.",
+        "Electrical work is attested by a licensed electrical engineer."
+      ]
+    },
+    {
+      "id": "assurance",
+      "name": "Assurance",
+      "purpose": "Security and independent validation.",
+      "maintainersTeam": "assurance-maintainers",
+      "resources": [
+        "Risk Registry",
+        "Audit evidence",
+        "Certificate registry",
+        "Approved security tests",
+        "Compliance MCP"
+      ],
+      "mcp": {
+        "server": "compliance-mcp",
+        "scopes": [
+          "risk:read",
+          "audit:read",
+          "certificates:read"
+        ]
+      },
+      "guardrails": [
+        "Audit independence, legal compliance, accountability and separation of duties.",
+        "An assurance reviewer never signs off work from their own sector."
+      ]
+    },
+    {
+      "id": "capital",
+      "name": "Capital",
+      "purpose": "Funding, escrow, payouts and investor relations.",
+      "maintainersTeam": "capital-maintainers",
+      "resources": [
+        "Escrow contracts",
+        "Funding pipeline",
+        "Payout register",
+        "Cap table"
+      ],
+      "mcp": {
+        "server": "capital-mcp",
+        "scopes": [
+          "escrow:read",
+          "funding:read"
+        ]
+      },
+      "guardrails": [
+        "Money moves only out of escrow, milestone by milestone.",
+        "Every payout needs two different approvals, from accounting and from operations.",
+        "Securities, KYC and AML legal work comes before any real money."
+      ]
+    }
+  ],
+  "repos": [
+    {
+      "name": ".github",
+      "description": "Shared community files, issue and PR templates, reusable workflows.",
+      "sector": "governance",
+      "kind": "org",
+      "type": "org-config",
+      "risk": "high",
+      "physical": false,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "governance-maintainers": "maintain",
+        "security": "write"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-governance",
+        "kind-org",
+        "type-org-config"
+      ]
+    },
+    {
+      "name": ".github-private",
+      "description": "Member-only organization profile.",
+      "sector": "governance",
+      "kind": "org",
+      "type": "documentation",
+      "risk": "medium",
+      "physical": false,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "governance-maintainers": "maintain"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "private"
+      },
+      "topics": [
+        "lathonia",
+        "sector-governance",
+        "kind-org",
+        "type-documentation"
+      ]
+    },
+    {
+      "name": "org-config",
+      "description": "The organization as code, the enterprise dependency graph and the merge gate.",
+      "sector": "governance",
+      "kind": "org",
+      "type": "org-config",
+      "risk": "critical",
+      "physical": false,
+      "actionsAccess": "organization",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "security": "write",
+        "governance-maintainers": "write",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-governance",
+        "kind-org",
+        "type-org-config"
+      ]
+    },
+    {
+      "name": "constitution",
+      "description": "Constitution, ABAC rules and the phase map from Genesis to Expansion.",
+      "sector": "governance",
+      "kind": "governance",
+      "type": "policy-change",
+      "risk": "critical",
+      "physical": false,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "governance-maintainers": "maintain",
+        "shareholders": "triage",
+        "legal": "write",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_discussions": true,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-governance",
+        "kind-governance",
+        "type-policy-change"
+      ]
+    },
+    {
+      "name": "platform",
+      "description": "Lathonia Core — identity and ABAC, readiness, proposals, ledger, MCP server and web app.",
+      "sector": "systems",
+      "kind": "core",
+      "type": "software",
+      "risk": "high",
+      "physical": false,
+      "environments": [
+        {
+          "name": "staging",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        },
+        {
+          "name": "production",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "systems-maintainers",
+            "security"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 15
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "systems-maintainers": "maintain",
+        "security": "write",
+        "systems-contributors": "write",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-systems",
+        "kind-core",
+        "type-software"
+      ]
+    },
+    {
+      "name": "contracts",
+      "description": "Escrow smart contracts and the payout register. Two different approvals per payout.",
+      "sector": "capital",
+      "kind": "contracts",
+      "type": "smart-contract",
+      "risk": "critical",
+      "physical": false,
+      "environments": [
+        {
+          "name": "testnet",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        },
+        {
+          "name": "payout-accounting",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "accounting"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        },
+        {
+          "name": "payout-operations",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "operations"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "capital-maintainers": "maintain",
+        "accounting": "write",
+        "operations": "write",
+        "security": "write",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-capital",
+        "kind-contracts",
+        "type-smart-contract"
+      ]
+    },
+    {
+      "name": "robotics",
+      "description": "Lathonia Robotics: sector workspace, open projects and tools.",
+      "sector": "robotics",
+      "kind": "sector",
+      "type": "robotics-machine",
+      "risk": "high",
+      "physical": true,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "robotics-maintainers": "maintain",
+        "robotics-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_discussions": true,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-robotics",
+        "kind-sector",
+        "type-robotics-machine",
+        "physical"
+      ]
+    },
+    {
+      "name": "botanics",
+      "description": "Lathonia Botanics: sector workspace, open projects and tools.",
+      "sector": "botanics",
+      "kind": "sector",
+      "type": "infrastructure-change",
+      "risk": "high",
+      "physical": true,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "botanics-maintainers": "maintain",
+        "botanics-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_discussions": true,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-botanics",
+        "kind-sector",
+        "type-infrastructure-change",
+        "physical"
+      ]
+    },
+    {
+      "name": "intelligence",
+      "description": "Lathonia Intelligence: sector workspace, open projects and tools.",
+      "sector": "intelligence",
+      "kind": "sector",
+      "type": "software",
+      "risk": "high",
+      "physical": false,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "intelligence-maintainers": "maintain",
+        "intelligence-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_discussions": true,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-intelligence",
+        "kind-sector",
+        "type-software"
+      ]
+    },
+    {
+      "name": "infrastructure",
+      "description": "Lathonia Infrastructure: sector workspace, open projects and tools.",
+      "sector": "infrastructure",
+      "kind": "sector",
+      "type": "infrastructure-change",
+      "risk": "high",
+      "physical": true,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_discussions": true,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-sector",
+        "type-infrastructure-change",
+        "physical"
+      ]
+    },
+    {
+      "name": "systems",
+      "description": "Lathonia Systems: sector workspace, open projects and tools.",
+      "sector": "systems",
+      "kind": "sector",
+      "type": "software",
+      "risk": "high",
+      "physical": false,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "systems-maintainers": "maintain",
+        "systems-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_discussions": true,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-systems",
+        "kind-sector",
+        "type-software"
+      ]
+    },
+    {
+      "name": "energy",
+      "description": "Lathonia Energy: sector workspace, open projects and tools.",
+      "sector": "energy",
+      "kind": "sector",
+      "type": "energy-system",
+      "risk": "high",
+      "physical": true,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "energy-maintainers": "maintain",
+        "energy-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_discussions": true,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-energy",
+        "kind-sector",
+        "type-energy-system",
+        "physical"
+      ]
+    },
+    {
+      "name": "assurance",
+      "description": "Lathonia Assurance: sector workspace, open projects and tools.",
+      "sector": "assurance",
+      "kind": "sector",
+      "type": "assurance-review",
+      "risk": "high",
+      "physical": false,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "assurance-maintainers": "maintain",
+        "assurance-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_discussions": true,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-assurance",
+        "kind-sector",
+        "type-assurance-review"
+      ]
+    },
+    {
+      "name": "capital",
+      "description": "Lathonia Capital: sector workspace, open projects and tools.",
+      "sector": "capital",
+      "kind": "sector",
+      "type": "funding-proposal",
+      "risk": "high",
+      "physical": false,
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "capital-maintainers": "maintain",
+        "capital-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": true,
+        "has_discussions": true,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-capital",
+        "kind-sector",
+        "type-funding-proposal"
+      ]
+    },
+    {
+      "name": "cap-legal-structure",
+      "description": "Capability legal_structure: evidence and checks that unlock it in the readiness engine.",
+      "sector": "governance",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": false,
+      "phase": "Foundation",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "governance-maintainers": "maintain",
+        "governance-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-governance",
+        "kind-capability",
+        "type-capability-unlock"
+      ]
+    },
+    {
+      "name": "cap-accounting",
+      "description": "Capability accounting: evidence and checks that unlock it in the readiness engine.",
+      "sector": "capital",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": false,
+      "phase": "Foundation",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "capital-maintainers": "maintain",
+        "capital-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-capital",
+        "kind-capability",
+        "type-capability-unlock"
+      ]
+    },
+    {
+      "name": "cap-financial-infrastructure",
+      "description": "Capability financial_infrastructure: evidence and checks that unlock it in the readiness engine.",
+      "sector": "capital",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": false,
+      "phase": "Foundation",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "capital-maintainers": "maintain",
+        "capital-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-capital",
+        "kind-capability",
+        "type-capability-unlock"
+      ]
+    },
+    {
+      "name": "cap-operations-management",
+      "description": "Capability operations_management: evidence and checks that unlock it in the readiness engine.",
+      "sector": "systems",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": false,
+      "phase": "Foundation",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "systems-maintainers": "maintain",
+        "systems-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-systems",
+        "kind-capability",
+        "type-capability-unlock"
+      ]
+    },
+    {
+      "name": "cap-electrical",
+      "description": "Capability electrical: evidence and checks that unlock it in the readiness engine.",
+      "sector": "energy",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": true,
+      "phase": "Infrastructure",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "energy-maintainers": "maintain",
+        "energy-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-energy",
+        "kind-capability",
+        "type-capability-unlock",
+        "physical"
+      ]
+    },
+    {
+      "name": "cap-plumbing",
+      "description": "Capability plumbing: evidence and checks that unlock it in the readiness engine.",
+      "sector": "infrastructure",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": true,
+      "phase": "Infrastructure",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-capability",
+        "type-capability-unlock",
+        "physical"
+      ]
+    },
+    {
+      "name": "cap-network",
+      "description": "Capability network: evidence and checks that unlock it in the readiness engine.",
+      "sector": "systems",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": true,
+      "phase": "Infrastructure",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "systems-maintainers": "maintain",
+        "systems-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-systems",
+        "kind-capability",
+        "type-capability-unlock",
+        "physical"
+      ]
+    },
+    {
+      "name": "cap-vegetation",
+      "description": "Capability vegetation: evidence and checks that unlock it in the readiness engine.",
+      "sector": "botanics",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": true,
+      "phase": "Infrastructure",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "botanics-maintainers": "maintain",
+        "botanics-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-botanics",
+        "kind-capability",
+        "type-capability-unlock",
+        "physical"
+      ]
+    },
+    {
+      "name": "cap-fire-safety",
+      "description": "Capability fire_safety: evidence and checks that unlock it in the readiness engine.",
+      "sector": "assurance",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "critical",
+      "physical": true,
+      "phase": "Assurance",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "assurance-maintainers": "maintain",
+        "assurance-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-assurance",
+        "kind-capability",
+        "type-capability-unlock",
+        "physical"
+      ]
+    },
+    {
+      "name": "cap-cybersecurity",
+      "description": "Capability cybersecurity: evidence and checks that unlock it in the readiness engine.",
+      "sector": "systems",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": false,
+      "phase": "Assurance",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "systems-maintainers": "maintain",
+        "systems-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-systems",
+        "kind-capability",
+        "type-capability-unlock"
+      ]
+    },
+    {
+      "name": "cap-surveillance-4k",
+      "description": "Capability surveillance_4k: evidence and checks that unlock it in the readiness engine.",
+      "sector": "assurance",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": true,
+      "phase": "Assurance",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "assurance-maintainers": "maintain",
+        "assurance-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-assurance",
+        "kind-capability",
+        "type-capability-unlock",
+        "physical"
+      ]
+    },
+    {
+      "name": "cap-robotics",
+      "description": "Capability robotics: evidence and checks that unlock it in the readiness engine.",
+      "sector": "robotics",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": true,
+      "phase": "Operational",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "robotics-maintainers": "maintain",
+        "robotics-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-robotics",
+        "kind-capability",
+        "type-capability-unlock",
+        "physical"
+      ]
+    },
+    {
+      "name": "cap-commercial-sales",
+      "description": "Capability commercial_sales: evidence and checks that unlock it in the readiness engine.",
+      "sector": "capital",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": false,
+      "phase": "Commercial",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "capital-maintainers": "maintain",
+        "capital-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-capital",
+        "kind-capability",
+        "type-capability-unlock"
+      ]
+    },
+    {
+      "name": "cap-expansion-readiness",
+      "description": "Capability expansion_readiness: evidence and checks that unlock it in the readiness engine.",
+      "sector": "governance",
+      "kind": "capability",
+      "type": "capability-unlock",
+      "risk": "high",
+      "physical": false,
+      "phase": "Expansion",
+      "environments": [],
+      "teams": {
+        "founders": "admin",
+        "governance-maintainers": "maintain",
+        "governance-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-governance",
+        "kind-capability",
+        "type-capability-unlock"
+      ]
+    },
+    {
+      "name": "parcel-a-01",
+      "description": "Parcel A-01: its rules, digital twin and proposals (one pull request per proposal).",
+      "sector": "infrastructure",
+      "kind": "parcel",
+      "type": "parcel-proposal",
+      "risk": "high",
+      "physical": true,
+      "environments": [
+        {
+          "name": "site-a-01",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "infrastructure-maintainers",
+            "independent-assurance"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read",
+        "capital-maintainers": "triage",
+        "shareholders": "triage"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-parcel",
+        "type-parcel-proposal",
+        "physical"
+      ]
+    },
+    {
+      "name": "parcel-a-02",
+      "description": "Parcel A-02: its rules, digital twin and proposals (one pull request per proposal).",
+      "sector": "infrastructure",
+      "kind": "parcel",
+      "type": "parcel-proposal",
+      "risk": "high",
+      "physical": true,
+      "environments": [
+        {
+          "name": "site-a-02",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "infrastructure-maintainers",
+            "independent-assurance"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read",
+        "capital-maintainers": "triage",
+        "shareholders": "triage"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-parcel",
+        "type-parcel-proposal",
+        "physical"
+      ]
+    },
+    {
+      "name": "parcel-a-03",
+      "description": "Parcel A-03: its rules, digital twin and proposals (one pull request per proposal).",
+      "sector": "infrastructure",
+      "kind": "parcel",
+      "type": "parcel-proposal",
+      "risk": "high",
+      "physical": true,
+      "environments": [
+        {
+          "name": "site-a-03",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "infrastructure-maintainers",
+            "independent-assurance"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read",
+        "capital-maintainers": "triage",
+        "shareholders": "triage"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-parcel",
+        "type-parcel-proposal",
+        "physical"
+      ]
+    },
+    {
+      "name": "parcel-a-04",
+      "description": "Parcel A-04: its rules, digital twin and proposals (one pull request per proposal).",
+      "sector": "infrastructure",
+      "kind": "parcel",
+      "type": "parcel-proposal",
+      "risk": "high",
+      "physical": true,
+      "environments": [
+        {
+          "name": "site-a-04",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "infrastructure-maintainers",
+            "independent-assurance"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read",
+        "capital-maintainers": "triage",
+        "shareholders": "triage"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-parcel",
+        "type-parcel-proposal",
+        "physical"
+      ]
+    },
+    {
+      "name": "parcel-b-01",
+      "description": "Parcel B-01: its rules, digital twin and proposals (one pull request per proposal).",
+      "sector": "infrastructure",
+      "kind": "parcel",
+      "type": "parcel-proposal",
+      "risk": "high",
+      "physical": true,
+      "environments": [
+        {
+          "name": "site-b-01",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "infrastructure-maintainers",
+            "independent-assurance"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read",
+        "capital-maintainers": "triage",
+        "shareholders": "triage"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-parcel",
+        "type-parcel-proposal",
+        "physical"
+      ]
+    },
+    {
+      "name": "parcel-b-02",
+      "description": "Parcel B-02: its rules, digital twin and proposals (one pull request per proposal).",
+      "sector": "infrastructure",
+      "kind": "parcel",
+      "type": "parcel-proposal",
+      "risk": "high",
+      "physical": true,
+      "environments": [
+        {
+          "name": "site-b-02",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "infrastructure-maintainers",
+            "independent-assurance"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read",
+        "capital-maintainers": "triage",
+        "shareholders": "triage"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-parcel",
+        "type-parcel-proposal",
+        "physical"
+      ]
+    },
+    {
+      "name": "parcel-c-01",
+      "description": "Parcel C-01: its rules, digital twin and proposals (one pull request per proposal).",
+      "sector": "infrastructure",
+      "kind": "parcel",
+      "type": "parcel-proposal",
+      "risk": "high",
+      "physical": true,
+      "environments": [
+        {
+          "name": "site-c-01",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "infrastructure-maintainers",
+            "independent-assurance"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read",
+        "capital-maintainers": "triage",
+        "shareholders": "triage"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-parcel",
+        "type-parcel-proposal",
+        "physical"
+      ]
+    },
+    {
+      "name": "parcel-c-02",
+      "description": "Parcel C-02: its rules, digital twin and proposals (one pull request per proposal).",
+      "sector": "infrastructure",
+      "kind": "parcel",
+      "type": "parcel-proposal",
+      "risk": "high",
+      "physical": true,
+      "environments": [
+        {
+          "name": "site-c-02",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "infrastructure-maintainers",
+            "independent-assurance"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read",
+        "capital-maintainers": "triage",
+        "shareholders": "triage"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-parcel",
+        "type-parcel-proposal",
+        "physical"
+      ]
+    },
+    {
+      "name": "parcel-t-01",
+      "description": "Parcel T-01: its rules, digital twin and proposals (one pull request per proposal).",
+      "sector": "infrastructure",
+      "kind": "parcel",
+      "type": "parcel-proposal",
+      "risk": "high",
+      "physical": true,
+      "environments": [
+        {
+          "name": "site-t-01",
+          "branches": [
+            "main"
+          ],
+          "reviewers": [
+            "infrastructure-maintainers",
+            "independent-assurance"
+          ],
+          "preventSelfReview": true,
+          "waitTimerMinutes": 0
+        }
+      ],
+      "teams": {
+        "founders": "admin",
+        "infrastructure-maintainers": "maintain",
+        "infrastructure-contributors": "write",
+        "security": "write",
+        "independent-assurance": "triage",
+        "contributors": "read",
+        "capital-maintainers": "triage",
+        "shareholders": "triage"
+      },
+      "settings": {
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "has_discussions": false,
+        "allow_squash_merge": true,
+        "allow_merge_commit": false,
+        "allow_rebase_merge": false,
+        "allow_auto_merge": true,
+        "delete_branch_on_merge": true,
+        "web_commit_signoff_required": true,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
+        "visibility": "public"
+      },
+      "topics": [
+        "lathonia",
+        "sector-infrastructure",
+        "kind-parcel",
+        "type-parcel-proposal",
+        "physical"
+      ]
+    }
+  ],
+  "graph": {
+    "maxDepth": 3,
+    "nodes": [
+      {
+        "id": "core.identity",
+        "sector": "systems",
+        "name": "Identity and ABAC",
+        "repo": "platform",
+        "paths": [
+          "packages/core/src/policy/**",
+          "packages/core/src/rules.ts"
+        ]
+      },
+      {
+        "id": "core.readiness",
+        "sector": "governance",
+        "name": "Growth and readiness engine",
+        "repo": "platform",
+        "paths": [
+          "packages/core/src/readiness/**"
+        ]
+      },
+      {
+        "id": "core.ledger",
+        "sector": "assurance",
+        "name": "Contribution ledger",
+        "repo": "platform",
+        "paths": [
+          "packages/core/src/ledger/**"
+        ]
+      },
+      {
+        "id": "core.finance",
+        "sector": "capital",
+        "name": "Finance and funding rules",
+        "repo": "platform",
+        "paths": [
+          "packages/core/src/finance/**"
+        ]
+      },
+      {
+        "id": "core.validation",
+        "sector": "assurance",
+        "name": "Assurance engine (package validation)",
+        "repo": "platform",
+        "paths": [
+          "packages/core/src/validation/**"
+        ]
+      },
+      {
+        "id": "core.governance",
+        "sector": "governance",
+        "name": "Governance engine (voting)",
+        "repo": "platform",
+        "paths": [
+          "packages/core/src/governance/**"
+        ]
+      },
+      {
+        "id": "core.mcp-gateway",
+        "sector": "intelligence",
+        "name": "MCP Gateway",
+        "repo": "platform",
+        "paths": [
+          "packages/mcp-server/**"
+        ]
+      },
+      {
+        "id": "core.api",
+        "sector": "systems",
+        "name": "Platform API",
+        "repo": "platform",
+        "paths": [
+          "packages/api/**"
+        ]
+      },
+      {
+        "id": "core.web",
+        "sector": "systems",
+        "name": "Sector workspaces (web)",
+        "repo": "platform",
+        "paths": [
+          "apps/web/**"
+        ]
+      },
+      {
+        "id": "intelligence.context-engine",
+        "sector": "intelligence",
+        "name": "Context Engine",
+        "repo": "intelligence",
+        "paths": [
+          "context/**"
+        ]
+      },
+      {
+        "id": "intelligence.data-catalogue",
+        "sector": "intelligence",
+        "name": "Data catalogue",
+        "repo": "intelligence",
+        "paths": [
+          "catalogue/**"
+        ]
+      },
+      {
+        "id": "governance.constitution",
+        "sector": "governance",
+        "name": "Constitution",
+        "repo": "constitution",
+        "paths": [
+          "constitution/**",
+          "CONSTITUTION.md"
+        ]
+      },
+      {
+        "id": "governance.abac-policy",
+        "sector": "governance",
+        "name": "ABAC policy",
+        "repo": "constitution",
+        "paths": [
+          "policy/**"
+        ]
+      },
+      {
+        "id": "governance.phase-map",
+        "sector": "governance",
+        "name": "Phase map",
+        "repo": "constitution",
+        "paths": [
+          "phases/**"
+        ]
+      },
+      {
+        "id": "governance.org-config",
+        "sector": "governance",
+        "name": "Organization as code",
+        "repo": "org-config",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "capital.escrow",
+        "sector": "capital",
+        "name": "Escrow contract",
+        "repo": "contracts",
+        "paths": [
+          "packages/contracts/contracts/**",
+          "contracts/**"
+        ]
+      },
+      {
+        "id": "capital.payouts",
+        "sector": "capital",
+        "name": "Payout register",
+        "repo": "contracts",
+        "paths": [
+          "payouts/**"
+        ]
+      },
+      {
+        "id": "capital.funding",
+        "sector": "capital",
+        "name": "Funding pipeline",
+        "repo": "capital",
+        "paths": [
+          "funding/**"
+        ]
+      },
+      {
+        "id": "infrastructure.digital-twin",
+        "sector": "infrastructure",
+        "name": "Digital Twin Registry",
+        "repo": "infrastructure",
+        "paths": [
+          "twin/**"
+        ]
+      },
+      {
+        "id": "infrastructure.structure",
+        "sector": "infrastructure",
+        "name": "Structure and buildings",
+        "repo": "infrastructure",
+        "paths": [
+          "structure/**"
+        ]
+      },
+      {
+        "id": "infrastructure.water",
+        "sector": "infrastructure",
+        "name": "Water and plumbing",
+        "repo": "cap-plumbing",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "infrastructure.parcels",
+        "sector": "infrastructure",
+        "name": "Parcels",
+        "repoPattern": "parcel-*",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "energy.grid",
+        "sector": "energy",
+        "name": "Grid and distribution",
+        "repo": "energy",
+        "paths": [
+          "grid/**"
+        ]
+      },
+      {
+        "id": "energy.heating",
+        "sector": "energy",
+        "name": "Heating",
+        "repo": "energy",
+        "paths": [
+          "heating/**"
+        ]
+      },
+      {
+        "id": "energy.storage",
+        "sector": "energy",
+        "name": "Storage",
+        "repo": "energy",
+        "paths": [
+          "storage/**"
+        ]
+      },
+      {
+        "id": "energy.electrical",
+        "sector": "energy",
+        "name": "Electrical installation",
+        "repo": "cap-electrical",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "botanics.willow-structure",
+        "sector": "botanics",
+        "name": "Living willow structure",
+        "repo": "botanics",
+        "paths": [
+          "structure/**"
+        ]
+      },
+      {
+        "id": "botanics.irrigation",
+        "sector": "botanics",
+        "name": "Irrigation",
+        "repo": "botanics",
+        "paths": [
+          "irrigation/**"
+        ]
+      },
+      {
+        "id": "botanics.vegetation",
+        "sector": "botanics",
+        "name": "Vegetation capability",
+        "repo": "cap-vegetation",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "robotics.vegetation-machine",
+        "sector": "robotics",
+        "name": "Vegetation maintenance machine",
+        "repo": "robotics",
+        "paths": [
+          "machines/vegetation/**"
+        ]
+      },
+      {
+        "id": "robotics.fleet",
+        "sector": "robotics",
+        "name": "Fleet and vehicles",
+        "repo": "robotics",
+        "paths": [
+          "fleet/**"
+        ]
+      },
+      {
+        "id": "robotics.gantry",
+        "sector": "robotics",
+        "name": "Pruning gantry on the rail corridor",
+        "repo": "cap-robotics",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "systems.network",
+        "sector": "systems",
+        "name": "Network",
+        "repo": "cap-network",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "systems.cybersecurity",
+        "sector": "systems",
+        "name": "Cybersecurity",
+        "repo": "cap-cybersecurity",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "systems.observability",
+        "sector": "systems",
+        "name": "IoT and observability",
+        "repo": "systems",
+        "paths": [
+          "observability/**"
+        ]
+      },
+      {
+        "id": "assurance.fire-safety",
+        "sector": "assurance",
+        "name": "Fire safety",
+        "repo": "cap-fire-safety",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "assurance.surveillance",
+        "sector": "assurance",
+        "name": "4K surveillance",
+        "repo": "cap-surveillance-4k",
+        "paths": [
+          "**"
+        ]
+      },
+      {
+        "id": "assurance.risk-registry",
+        "sector": "assurance",
+        "name": "Risk Registry",
+        "repo": "assurance",
+        "paths": [
+          "risk/**"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "robotics.vegetation-machine",
+        "to": "energy.grid",
+        "impact": "required",
+        "reason": "New or changed machines change electrical load."
+      },
+      {
+        "from": "robotics.vegetation-machine",
+        "to": "botanics.vegetation",
+        "impact": "required",
+        "reason": "The machine cuts and touches living vegetation."
+      },
+      {
+        "from": "robotics.vegetation-machine",
+        "to": "assurance.risk-registry",
+        "impact": "required",
+        "reason": "Moving machinery near people needs a safety review."
+      },
+      {
+        "from": "robotics.vegetation-machine",
+        "to": "systems.network",
+        "impact": "advisory",
+        "reason": "IoT telemetry uses the site network."
+      },
+      {
+        "from": "robotics.vegetation-machine",
+        "to": "capital.funding",
+        "impact": "advisory",
+        "reason": "Build and running cost."
+      },
+      {
+        "from": "robotics.gantry",
+        "to": "botanics.willow-structure",
+        "impact": "required",
+        "reason": "The gantry runs along the living willow edge."
+      },
+      {
+        "from": "robotics.gantry",
+        "to": "assurance.fire-safety",
+        "impact": "required",
+        "reason": "Rail corridor and fire escape routes overlap."
+      },
+      {
+        "from": "robotics.fleet",
+        "to": "energy.storage",
+        "impact": "required",
+        "reason": "Vehicles charge from site storage."
+      },
+      {
+        "from": "energy.grid",
+        "to": "infrastructure.structure",
+        "impact": "required",
+        "reason": "Cable routes and loads go through buildings."
+      },
+      {
+        "from": "energy.grid",
+        "to": "assurance.fire-safety",
+        "impact": "required",
+        "reason": "Electrical fire risk."
+      },
+      {
+        "from": "energy.electrical",
+        "to": "energy.grid",
+        "impact": "required",
+        "reason": "Installation changes the grid model."
+      },
+      {
+        "from": "energy.heating",
+        "to": "infrastructure.structure",
+        "impact": "required",
+        "reason": "Heating plant sits in buildings."
+      },
+      {
+        "from": "energy.heating",
+        "to": "botanics.willow-structure",
+        "impact": "advisory",
+        "reason": "Heat near living willow."
+      },
+      {
+        "from": "energy.storage",
+        "to": "assurance.fire-safety",
+        "impact": "required",
+        "reason": "Battery storage fire risk."
+      },
+      {
+        "from": "botanics.willow-structure",
+        "to": "infrastructure.structure",
+        "impact": "required",
+        "reason": "The willow is part of the structure."
+      },
+      {
+        "from": "botanics.willow-structure",
+        "to": "assurance.fire-safety",
+        "impact": "required",
+        "reason": "Distances between vegetation and buildings."
+      },
+      {
+        "from": "botanics.irrigation",
+        "to": "infrastructure.water",
+        "impact": "required",
+        "reason": "Irrigation draws from the water system."
+      },
+      {
+        "from": "botanics.irrigation",
+        "to": "energy.grid",
+        "impact": "advisory",
+        "reason": "Pumps add load."
+      },
+      {
+        "from": "infrastructure.structure",
+        "to": "assurance.fire-safety",
+        "impact": "required",
+        "reason": "Structure changes affect escape routes."
+      },
+      {
+        "from": "infrastructure.structure",
+        "to": "infrastructure.digital-twin",
+        "impact": "required",
+        "reason": "The twin must match what is built."
+      },
+      {
+        "from": "infrastructure.parcels",
+        "to": "infrastructure.digital-twin",
+        "impact": "required",
+        "reason": "Parcel changes update the twin."
+      },
+      {
+        "from": "infrastructure.parcels",
+        "to": "energy.grid",
+        "impact": "required",
+        "reason": "Each parcel has an electrical capacity."
+      },
+      {
+        "from": "infrastructure.parcels",
+        "to": "assurance.fire-safety",
+        "impact": "required",
+        "reason": "Fire class limits per parcel."
+      },
+      {
+        "from": "infrastructure.parcels",
+        "to": "capital.funding",
+        "impact": "required",
+        "reason": "Proposals request funding."
+      },
+      {
+        "from": "infrastructure.digital-twin",
+        "to": "intelligence.context-engine",
+        "impact": "required",
+        "reason": "The Context Engine serves twin data to MCP."
+      },
+      {
+        "from": "infrastructure.water",
+        "to": "infrastructure.structure",
+        "impact": "advisory",
+        "reason": "Pipe routes."
+      },
+      {
+        "from": "systems.network",
+        "to": "systems.cybersecurity",
+        "impact": "required",
+        "reason": "Network changes change the attack surface."
+      },
+      {
+        "from": "systems.observability",
+        "to": "systems.cybersecurity",
+        "impact": "required",
+        "reason": "Sensors are network devices."
+      },
+      {
+        "from": "assurance.surveillance",
+        "to": "governance.abac-policy",
+        "impact": "required",
+        "reason": "Footage access is governed by ABAC rules."
+      },
+      {
+        "from": "assurance.surveillance",
+        "to": "systems.network",
+        "impact": "required",
+        "reason": "Cameras use the site network."
+      },
+      {
+        "from": "core.identity",
+        "to": "governance.abac-policy",
+        "impact": "required",
+        "reason": "Engine must match the constitution's policy."
+      },
+      {
+        "from": "core.identity",
+        "to": "systems.cybersecurity",
+        "impact": "required",
+        "reason": "Authorisation code is security-critical."
+      },
+      {
+        "from": "core.mcp-gateway",
+        "to": "core.identity",
+        "impact": "required",
+        "reason": "Every MCP call is authorised by the engine."
+      },
+      {
+        "from": "core.mcp-gateway",
+        "to": "intelligence.context-engine",
+        "impact": "advisory",
+        "reason": "Shared context contracts."
+      },
+      {
+        "from": "intelligence.context-engine",
+        "to": "core.identity",
+        "impact": "required",
+        "reason": "Context must be filtered by what each project may see."
+      },
+      {
+        "from": "core.validation",
+        "to": "assurance.risk-registry",
+        "impact": "advisory",
+        "reason": "Validation rules encode risk controls."
+      },
+      {
+        "from": "core.finance",
+        "to": "capital.escrow",
+        "impact": "required",
+        "reason": "Funding rules and escrow must agree."
+      },
+      {
+        "from": "core.readiness",
+        "to": "governance.phase-map",
+        "impact": "required",
+        "reason": "Readiness implements the phase map."
+      },
+      {
+        "from": "core.governance",
+        "to": "governance.constitution",
+        "impact": "required",
+        "reason": "Voting implements the constitution."
+      },
+      {
+        "from": "core.ledger",
+        "to": "assurance.risk-registry",
+        "impact": "advisory",
+        "reason": "The ledger is audit evidence."
+      },
+      {
+        "from": "governance.abac-policy",
+        "to": "core.identity",
+        "impact": "required",
+        "reason": "The engine must implement policy changes."
+      },
+      {
+        "from": "governance.constitution",
+        "to": "governance.abac-policy",
+        "impact": "advisory",
+        "reason": "Policy follows the constitution."
+      },
+      {
+        "from": "capital.escrow",
+        "to": "systems.cybersecurity",
+        "impact": "required",
+        "reason": "Contract changes are security-critical."
+      },
+      {
+        "from": "capital.escrow",
+        "to": "assurance.risk-registry",
+        "impact": "required",
+        "reason": "Money-handling code needs independent audit."
+      },
+      {
+        "from": "capital.payouts",
+        "to": "assurance.risk-registry",
+        "impact": "advisory",
+        "reason": "Payout register is audit evidence."
+      },
+      {
+        "from": "governance.org-config",
+        "to": "systems.cybersecurity",
+        "impact": "required",
+        "reason": "Org settings"
+      }
+    ]
+  },
+  "matrix": {
+    "docsPaths": [
+      "**/*.md",
+      "docs/**",
+      ".github/ISSUE_TEMPLATE/**",
+      "LICENSE",
+      ".gitignore"
+    ],
+    "checks": {
+      "ruleset.signed-commits": {
+        "kind": "ruleset",
+        "title": "Signed commits"
+      },
+      "ruleset.code-scanning": {
+        "kind": "ruleset",
+        "title": "CodeQL code scanning has no high alerts"
+      },
+      "ruleset.codeowners": {
+        "kind": "ruleset",
+        "title": "Code owner approval"
+      },
+      "ci.secrets": {
+        "kind": "ruleset",
+        "title": "Secret scanning push protection"
+      },
+      "ci.dependency-review": {
+        "kind": "ci",
+        "name": "lathonia/dependency-review",
+        "title": "No new vulnerable or disallowed dependencies"
+      },
+      "review.maintainers": {
+        "kind": "review",
+        "teams": [
+          "@sector-maintainers"
+        ],
+        "min": 1,
+        "fallback": "founders",
+        "independent": false,
+        "title": "Sector maintainer approval"
+      },
+      "ci.lint": {
+        "kind": "ci",
+        "name": "lathonia/lint",
+        "title": "Format and lint"
+      },
+      "ci.test": {
+        "kind": "ci",
+        "name": "lathonia/test",
+        "title": "Tests"
+      },
+      "ci.build": {
+        "kind": "ci",
+        "name": "lathonia/build",
+        "title": "Build"
+      },
+      "review.security": {
+        "kind": "review",
+        "teams": [
+          "security"
+        ],
+        "min": 1,
+        "independent": false,
+        "title": "Security review"
+      },
+      "ci.cad": {
+        "kind": "ci",
+        "name": "lathonia/cad-validation",
+        "title": "CAD models open and match the drawing register"
+      },
+      "ci.compatibility": {
+        "kind": "ci",
+        "name": "lathonia/twin-compatibility",
+        "title": "Fits the Digital Twin (dimensions"
+      },
+      "ci.bom": {
+        "kind": "ci",
+        "name": "lathonia/bom-cost",
+        "title": "Bill of materials and cost estimate"
+      },
+      "ci.energy-budget": {
+        "kind": "ci",
+        "name": "lathonia/energy-budget",
+        "title": "Energy requirements within capacity"
+      },
+      "ci.environmental": {
+        "kind": "ci",
+        "name": "lathonia/environmental",
+        "title": "Environmental assessment"
+      },
+      "ci.simulation": {
+        "kind": "ci",
+        "name": "lathonia/simulation",
+        "title": "Simulation passes"
+      },
+      "evidence.test-results": {
+        "kind": "evidence",
+        "paths": [
+          "evidence/tests/**"
+        ],
+        "title": "Test results attached"
+      },
+      "evidence.safe-state": {
+        "kind": "evidence",
+        "paths": [
+          "evidence/safe-state/**"
+        ],
+        "title": "Return-to-safe-state plan"
+      },
+      "review.independent-safety": {
+        "kind": "review",
+        "teams": [
+          "independent-assurance"
+        ],
+        "min": 1,
+        "independent": true,
+        "title": "Independent safety review"
+      },
+      "review.licensed-engineer": {
+        "kind": "review",
+        "teams": [
+          "infrastructure-maintainers"
+        ],
+        "min": 1,
+        "independent": false,
+        "title": "Licensed engineer sign-off",
+        "note": "Reviewer's licence is verified before team membership."
+      },
+      "review.management": {
+        "kind": "review",
+        "teams": [
+          "governance"
+        ],
+        "min": 1,
+        "independent": false,
+        "title": "Management approval to merge into the official line"
+      },
+      "ci.package": {
+        "kind": "ci",
+        "name": "lathonia/package-validation",
+        "title": "Proposal package is complete and valid"
+      },
+      "ci.parcel-rules": {
+        "kind": "ci",
+        "name": "lathonia/parcel-rules",
+        "title": "Within the parcel's height"
+      },
+      "ci.margin": {
+        "kind": "ci",
+        "name": "lathonia/margin-rule",
+        "title": "40 % gross margin rule"
+      },
+      "review.shareholder-vote": {
+        "kind": "review",
+        "teams": [
+          "shareholders"
+        ],
+        "min": 3,
+        "fallback": "founders",
+        "independent": false,
+        "title": "Shareholder vote",
+        "note": "In Genesis"
+      },
+      "ci.policy-tests": {
+        "kind": "ci",
+        "name": "lathonia/policy-tests",
+        "title": "RBAC"
+      },
+      "review.legal": {
+        "kind": "review",
+        "teams": [
+          "legal"
+        ],
+        "min": 1,
+        "independent": false,
+        "title": "Legal review"
+      },
+      "ci.graph": {
+        "kind": "ci",
+        "name": "lathonia/org-config",
+        "title": "Org config validates and generated files are current"
+      },
+      "ci.contract-tests": {
+        "kind": "ci",
+        "name": "lathonia/contract-tests",
+        "title": "Contract tests"
+      },
+      "ci.contract-analysis": {
+        "kind": "ci",
+        "name": "lathonia/contract-analysis",
+        "title": "Contract static analysis"
+      },
+      "review.accounting": {
+        "kind": "review",
+        "teams": [
+          "accounting"
+        ],
+        "min": 1,
+        "independent": false,
+        "distinct": "payout",
+        "title": "Accounting approval"
+      },
+      "review.operations": {
+        "kind": "review",
+        "teams": [
+          "operations"
+        ],
+        "min": 1,
+        "independent": false,
+        "distinct": "payout",
+        "title": "Operations approval"
+      },
+      "evidence.milestone": {
+        "kind": "evidence",
+        "paths": [
+          "evidence/milestones/**",
+          "payouts/**"
+        ],
+        "title": "Milestone evidence and payout record"
+      },
+      "ci.readiness": {
+        "kind": "ci",
+        "name": "lathonia/readiness-evidence",
+        "title": "Readiness evidence is complete and current"
+      },
+      "review.assurance": {
+        "kind": "review",
+        "teams": [
+          "assurance-maintainers"
+        ],
+        "min": 1,
+        "independent": false,
+        "title": "Assurance sign-off"
+      }
+    },
+    "types": {
+      "any": {
+        "description": "Every pull request in the organization.",
+        "extends": [],
+        "checks": [
+          "ruleset.signed-commits",
+          "ci.secrets",
+          "ruleset.codeowners",
+          "ci.dependency-review",
+          "review.maintainers"
+        ]
+      },
+      "documentation": {
+        "description": "Documentation only.",
+        "extends": [
+          "any"
+        ],
+        "checks": []
+      },
+      "software": {
+        "description": "Code that runs.",
+        "extends": [
+          "any"
+        ],
+        "checks": [
+          "ci.lint",
+          "ci.test",
+          "ci.build",
+          "ruleset.code-scanning"
+        ]
+      },
+      "hardware": {
+        "description": "Anything that will be built, bought or installed.",
+        "extends": [
+          "any"
+        ],
+        "checks": [
+          "ci.cad",
+          "ci.compatibility",
+          "ci.bom",
+          "evidence.test-results",
+          "evidence.safe-state",
+          "review.independent-safety",
+          "review.management"
+        ]
+      },
+      "iot-device": {
+        "description": "Connected device or sensor.",
+        "extends": [
+          "hardware",
+          "software"
+        ],
+        "checks": [
+          "ci.energy-budget",
+          "review.security"
+        ]
+      },
+      "robotics-machine": {
+        "description": "New or changed machine.",
+        "extends": [
+          "iot-device"
+        ],
+        "checks": [
+          "ci.simulation",
+          "ci.environmental"
+        ]
+      },
+      "energy-system": {
+        "description": "Generation, storage, distribution or heating.",
+        "extends": [
+          "hardware"
+        ],
+        "checks": [
+          "ci.energy-budget",
+          "review.licensed-engineer"
+        ]
+      },
+      "infrastructure-change": {
+        "description": "Buildings, structure, water, living willow.",
+        "extends": [
+          "hardware"
+        ],
+        "checks": [
+          "ci.environmental",
+          "review.licensed-engineer"
+        ]
+      },
+      "parcel-proposal": {
+        "description": "A tenant or project proposal for one parcel (for example a café).",
+        "extends": [
+          "hardware"
+        ],
+        "checks": [
+          "ci.package",
+          "ci.parcel-rules",
+          "ci.margin",
+          "review.shareholder-vote"
+        ]
+      },
+      "capability-unlock": {
+        "description": "Evidence that a capability of the readiness engine is ready.",
+        "extends": [
+          "any"
+        ],
+        "checks": [
+          "ci.readiness",
+          "review.assurance",
+          "review.independent-safety"
+        ]
+      },
+      "assurance-review": {
+        "description": "Audit, risk or certification work.",
+        "extends": [
+          "any"
+        ],
+        "checks": [
+          "review.independent-safety"
+        ]
+      },
+      "funding-proposal": {
+        "description": "Funding request or investor-facing material.",
+        "extends": [
+          "any"
+        ],
+        "checks": [
+          "ci.margin",
+          "review.legal",
+          "review.management"
+        ]
+      },
+      "smart-contract": {
+        "description": "Escrow and payout contracts.",
+        "extends": [
+          "software"
+        ],
+        "checks": [
+          "ci.contract-tests",
+          "ci.contract-analysis",
+          "review.security",
+          "review.independent-safety"
+        ]
+      },
+      "payout": {
+        "description": "Release of a milestone from escrow. Two different people approve.",
+        "extends": [
+          "any"
+        ],
+        "checks": [
+          "evidence.milestone",
+          "review.accounting",
+          "review.operations"
+        ]
+      },
+      "policy-change": {
+        "description": "Constitution, ABAC policy or phase map.",
+        "extends": [
+          "any"
+        ],
+        "checks": [
+          "ci.policy-tests",
+          "review.legal",
+          "review.shareholder-vote"
+        ]
+      },
+      "org-config": {
+        "description": "Organization settings, rulesets, teams, graph and the gate.",
+        "extends": [
+          "software"
+        ],
+        "checks": [
+          "ci.graph",
+          "review.security"
+        ]
+      }
+    },
+    "sectorChecks": {
+      "robotics": [
+        "review.affected-maintainers"
+      ],
+      "botanics": [
+        "review.affected-maintainers",
+        "ci.environmental"
+      ],
+      "intelligence": [
+        "review.affected-maintainers"
+      ],
+      "infrastructure": [
+        "review.affected-maintainers",
+        "ci.compatibility"
+      ],
+      "systems": [
+        "review.affected-maintainers"
+      ],
+      "energy": [
+        "review.affected-maintainers",
+        "ci.energy-budget"
+      ],
+      "assurance": [
+        "review.affected-maintainers",
+        "review.independent-safety"
+      ],
+      "capital": [
+        "review.affected-maintainers"
+      ],
+      "governance": [
+        "review.affected-maintainers"
+      ]
+    },
+    "pathChecks": [
+      {
+        "paths": [
+          ".github/workflows/**",
+          ".github/actions/**",
+          "action.yml",
+          "action.yaml"
+        ],
+        "checks": [
+          "review.security"
+        ]
+      },
+      {
+        "paths": [
+          ".github/CODEOWNERS",
+          "CODEOWNERS",
+          "docs/CODEOWNERS"
+        ],
+        "checks": [
+          "review.security",
+          "review.management"
+        ]
+      },
+      {
+        "paths": [
+          "package-lock.json",
+          "pnpm-lock.yaml",
+          "yarn.lock",
+          "**/package-lock.json"
+        ],
+        "checks": [
+          "ci.dependency-review"
+        ]
+      }
+    ]
+  }
+}

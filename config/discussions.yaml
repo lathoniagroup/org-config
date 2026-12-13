@@ -1,0 +1,12 @@
+# Discussion categories. GitHub's API cannot create categories, so setup prints this list as a manual
+# step for each repository that has Discussions on.
+constitution:
+  - { name: Announcements, format: announcement, description: Decisions and news from governance. }
+  - { name: Proposals, format: open, description: Ideas for the constitution before they become a pull request. }
+  - { name: Votes, format: poll, description: Non-binding polls before a shareholder vote. }
+  - { name: Q&A, format: question, description: How Lathonia works. }
+sector:
+  - { name: Announcements, format: announcement, description: News from the sector maintainers. }
+  - { name: Ideas, format: open, description: Ideas before they become a development request. }
+  - { name: Design reviews, format: open, description: Early feedback on designs before a pull request. }
+  - { name: Q&A, format: question, description: Questions about this sector's systems. }

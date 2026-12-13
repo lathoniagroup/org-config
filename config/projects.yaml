@@ -1,0 +1,82 @@
+# GitHub Projects (v2) for the organization. All private. `{sectors}`, `{types}`, `{phases}` and
+# `{risks}` expand to the values in the rest of the config. Views (board, table, roadmap) cannot be
+# created through the API; setup lists the ones to add by hand.
+projects:
+  - title: Lathonia Roadmap
+    description: Every piece of work across all sectors, from idea to operation.
+    teams: { founders: admin, governance: write, contributors: read }
+    repos: all
+    fields:
+      - { name: Sector, type: single_select, options: '{sectors}' }
+      - { name: Project type, type: single_select, options: '{types}' }
+      - { name: Phase, type: single_select, options: '{phases}' }
+      - {
+          name: Stage,
+          type: single_select,
+          options:
+            [Idea, Proposal, In review, Approved, Procurement, Installation, Inspection, Commissioning, Operating, Retired],
+        }
+      - { name: Risk, type: single_select, options: '{risks}' }
+      - { name: Affected sectors, type: text }
+      - { name: Funding EUR, type: number }
+      - { name: Target date, type: date }
+    views:
+      - Board by Stage
+      - Table grouped by Sector
+      - Roadmap by Target date, filtered to Phase
+  - title: Growth Engine
+    description: Development requests the company itself generates (from the digital twin, operations and the market), open for contributors.
+    teams: { governance: admin, contributors: read }
+    repos: [constitution, intelligence, systems]
+    fields:
+      - { name: Stage, type: single_select, options: [Detected, Validated, Open for contributors, Claimed, Delivered, Declined] }
+      - { name: Source, type: single_select, options: [Digital twin, Operations, Market, Contributor, Assurance finding] }
+      - { name: Sector, type: single_select, options: '{sectors}' }
+      - { name: Expected value EUR, type: number }
+    views:
+      - Board by Stage
+      - Table grouped by Source
+  - title: Assurance
+    description: Tests, audits, findings and certificates across the company.
+    teams: { assurance-maintainers: admin, independent-assurance: write, security: write, founders: read }
+    repos: [assurance, constitution]
+    fields:
+      - { name: Stage, type: single_select, options: [Planned, Testing, Findings, Remediation, Verified, Certified] }
+      - { name: Severity, type: single_select, options: [Info, Low, Medium, High, Critical] }
+      - { name: Sector, type: single_select, options: '{sectors}' }
+      - { name: Due date, type: date }
+    views:
+      - Board by Stage
+      - Table sorted by Severity
+  - title: Capital Pipeline
+    description: Funding proposals, votes, milestones and payouts.
+    teams: { capital-maintainers: admin, accounting: write, operations: write, founders: read, shareholders: read }
+    repos: [capital, contracts]
+    fields:
+      - {
+          name: Stage,
+          type: single_select,
+          options:
+            [Proposal, Due diligence, Shareholder vote, Funded, Milestone in progress, Milestone verified, Paid out, Closed],
+        }
+      - { name: Amount EUR, type: number }
+      - { name: Milestone, type: number }
+      - { name: Sector, type: single_select, options: '{sectors}' }
+    views:
+      - Board by Stage
+      - Table with Amount EUR summed
+perSector:
+  titleSuffix: Work
+  description: Work owned by the {sector} sector.
+  teams: { '{sector}-maintainers': admin, '{sector}-contributors': write }
+  fields:
+    - {
+        name: Stage,
+        type: single_select,
+        options: [Idea, Proposal, In review, Approved, Procurement, Installation, Inspection, Commissioning, Operating, Retired],
+      }
+    - { name: Risk, type: single_select, options: '{risks}' }
+    - { name: Affected sectors, type: text }
+    - { name: Target date, type: date }
+  views:
+    - Board by Stage

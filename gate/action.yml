@@ -1,0 +1,17 @@
+name: Lathonia gate
+description: Works out which sectors a change affects and which checks and approvals it still needs.
+inputs:
+  mode:
+    description: pull-request or verify-payout
+    default: pull-request
+  token:
+    description: The workflow's GITHUB_TOKEN
+    required: true
+outputs:
+  payout:
+    description: Payout files of the verified pull request (verify-payout mode)
+  pull-request:
+    description: Number of the verified pull request (verify-payout mode)
+runs:
+  using: node24
+  main: dist/index.mjs

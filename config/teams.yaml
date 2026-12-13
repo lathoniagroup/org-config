@@ -1,0 +1,211 @@
+# Teams are the RBAC roles. `members` and `maintainers` are GitHub logins and are the single source of
+# truth: the setup script syncs GitHub teams from this file and the merge gate reads the same roster.
+# Changing who holds a role is a pull request to this file, reviewed by founders and security.
+#
+# Verified roles (legal, accounting, assurance) are granted only after identity and licence checks done
+# outside GitHub; the PR that adds a person links the evidence record, never the documents themselves.
+teams:
+  - slug: founders
+    name: Founders
+    description: Founder and chief systems architect. Keeps the constitution and the main line.
+    maintainers: [saricital]
+    members: []
+  - slug: governance
+    name: Governance
+    description: Strategic decisions, capital and merge approval for the official line.
+    maintainers: [saricital]
+    members: []
+  - slug: shareholders
+    name: Shareholders
+    description: Vote on constitution changes and funded proposals through pull request reviews.
+    members: []
+  - slug: legal
+    name: Legal
+    verified: true
+    description: Licensed lawyers. Identity and licence checked outside GitHub before membership.
+    members: []
+  - slug: accounting
+    name: Accounting
+    verified: true
+    description: Licensed accountants. First of the two different approvals on every payout.
+    members: []
+  - slug: operations
+    name: Operations
+    verified: true
+    description: Operations management. Second of the two different approvals on every payout.
+    members: []
+  - slug: security
+    name: Security
+    description: Security engineering, incident response and authorised penetration testing.
+    members: []
+  - slug: independent-assurance
+    name: Independent Assurance
+    verified: true
+    description: Independent safety and audit reviewers. Never reviews work from their own sector.
+    members: []
+  - slug: contributors
+    name: Contributors
+    description: Global contributor network. Engineers, researchers, developers and experts contributing to any sector.
+    members: []
+  # One parent team per sector (sister company) with maintainers and contributors as child teams.
+  - slug: governance-sector
+    name: Governance Sector
+    sector: governance
+    description: Constitution, policy and corporate decisions.
+    children: [governance-maintainers, governance-contributors]
+  - slug: governance-maintainers
+    name: Governance Maintainers
+    sector: governance
+    role: maintainers
+    maintainers: [saricital]
+    members: []
+  - slug: governance-contributors
+    name: Governance Contributors
+    sector: governance
+    role: contributors
+    description: Contributors drafting policy and governance work.
+    members: []
+  - slug: robotics
+    name: Robotics
+    sector: robotics
+    description: Sister company Robotics. Parent team of its maintainers and contributors.
+    children: [robotics-maintainers, robotics-contributors]
+  - slug: robotics-maintainers
+    name: Robotics Maintainers
+    sector: robotics
+    role: maintainers
+    description: Owns Robotics repositories, reviews and merges work in this sector.
+    maintainers: [saricital]
+    members: []
+  - slug: robotics-contributors
+    name: Robotics Contributors
+    sector: robotics
+    role: contributors
+    description: Contributors working on Robotics projects.
+    members: []
+  - slug: botanics
+    name: Botanics
+    sector: botanics
+    description: Sister company Botanics. Parent team of its maintainers and contributors.
+    children: [botanics-maintainers, botanics-contributors]
+  - slug: botanics-maintainers
+    name: Botanics Maintainers
+    sector: botanics
+    role: maintainers
+    description: Owns Botanics repositories, reviews and merges work in this sector.
+    maintainers: [saricital]
+    members: []
+  - slug: botanics-contributors
+    name: Botanics Contributors
+    sector: botanics
+    role: contributors
+    description: Contributors working on Botanics projects.
+    members: []
+  - slug: intelligence
+    name: Intelligence
+    sector: intelligence
+    description: Sister company Intelligence. Parent team of its maintainers and contributors.
+    children: [intelligence-maintainers, intelligence-contributors]
+  - slug: intelligence-maintainers
+    name: Intelligence Maintainers
+    sector: intelligence
+    role: maintainers
+    description: Owns Intelligence repositories, reviews and merges work in this sector.
+    maintainers: [saricital]
+    members: []
+  - slug: intelligence-contributors
+    name: Intelligence Contributors
+    sector: intelligence
+    role: contributors
+    description: Contributors working on Intelligence projects.
+    members: []
+  - slug: infrastructure
+    name: Infrastructure
+    sector: infrastructure
+    description: Sister company Infrastructure. Parent team of its maintainers and contributors.
+    children: [infrastructure-maintainers, infrastructure-contributors]
+  - slug: infrastructure-maintainers
+    name: Infrastructure Maintainers
+    sector: infrastructure
+    role: maintainers
+    description: Owns Infrastructure repositories, reviews and merges work in this sector.
+    maintainers: [saricital]
+    members: []
+  - slug: infrastructure-contributors
+    name: Infrastructure Contributors
+    sector: infrastructure
+    role: contributors
+    description: Contributors working on Infrastructure projects.
+    members: []
+  - slug: systems
+    name: Systems
+    sector: systems
+    description: Sister company Systems. Parent team of its maintainers and contributors.
+    children: [systems-maintainers, systems-contributors]
+  - slug: systems-maintainers
+    name: Systems Maintainers
+    sector: systems
+    role: maintainers
+    description: Owns Systems repositories, reviews and merges work in this sector.
+    maintainers: [saricital]
+    members: []
+  - slug: systems-contributors
+    name: Systems Contributors
+    sector: systems
+    role: contributors
+    description: Contributors working on Systems projects.
+    members: []
+  - slug: energy
+    name: Energy
+    sector: energy
+    description: Sister company Energy. Parent team of its maintainers and contributors.
+    children: [energy-maintainers, energy-contributors]
+  - slug: energy-maintainers
+    name: Energy Maintainers
+    sector: energy
+    role: maintainers
+    description: Owns Energy repositories, reviews and merges work in this sector.
+    maintainers: [saricital]
+    members: []
+  - slug: energy-contributors
+    name: Energy Contributors
+    sector: energy
+    role: contributors
+    description: Contributors working on Energy projects.
+    members: []
+  - slug: assurance
+    name: Assurance
+    sector: assurance
+    description: Sister company Assurance. Parent team of its maintainers and contributors.
+    children: [assurance-maintainers, assurance-contributors]
+  - slug: assurance-maintainers
+    name: Assurance Maintainers
+    sector: assurance
+    role: maintainers
+    description: Owns Assurance repositories, reviews and merges work in this sector.
+    maintainers: [saricital]
+    members: []
+  - slug: assurance-contributors
+    name: Assurance Contributors
+    sector: assurance
+    role: contributors
+    description: Contributors working on Assurance projects.
+    members: []
+  - slug: capital
+    name: Capital
+    sector: capital
+    description: Sister company Capital. Parent team of its maintainers and contributors.
+    children: [capital-maintainers, capital-contributors]
+  - slug: capital-maintainers
+    name: Capital Maintainers
+    sector: capital
+    role: maintainers
+    description: Owns Capital repositories, reviews and merges work in this sector.
+    maintainers: [saricital]
+    members: []
+  - slug: capital-contributors
+    name: Capital Contributors
+    sector: capital
+    role: contributors
+    description: Contributors working on Capital projects.
+    members: []
